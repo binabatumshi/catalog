@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог недвижимости — Грузия</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f2f4f7;color:#1c2b3a}
+header{background:#0d3b66;color:#fff;padding:14px 20px}
+header h1{font-size:20px;font-weight:700}
+header .sub{font-size:12px;opacity:.8;margin-top:2px}
+nav{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+nav button.active{background:#fff;color:#0d3b66;font-weight:700}
+main{max-width:1100px;margin:16px auto;padding:0 14px}
+section{display:none}section.active{display:block}
+.panel{background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:17px;margin-bottom:12px;color:#0d3b66}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.field label{display:block;font-size:12px;color:#5a6b7d;margin-bottom:3px}
+.field input,.field select,.field textarea{width:100%;padding:8px;border:1px solid #c8d2dd;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+.field textarea{min-height:70px;resize:vertical}
+.actions-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:9px 16px;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700}
+.btn-primary{background:#0d3b66;color:#fff}
+.btn-ghost{background:#eef2f6;color:#0d3b66;border:1px solid #c8d2dd}
+.btn-danger{background:#fbe9e7;color:#b3261e;border:1px solid #e57368}
+.btn-mini{padding:5px 10px;font-size:12px;border-radius:6px;cursor:pointer;border:1px solid #c8d2dd;background:#eef2f6;color:#0d3b66}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{height:170px;background:#e3e9ef;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .info{padding:12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card .price{font-size:19px;font-weight:800;color:#0d3b66}
+.card .title{font-weight:700;font-size:15px}
+.card .sub{font-size:13px;color:#5a6b7d}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{background:#eef2f6;border-radius:6px;padding:2px 8px;font-size:11.5px;color:#33475b}
+.badge.status{font-weight:700}
+.badge.s-В{background:#e3f2e6;color:#1b5e20}.badge.s-Б{background:#fff3e0;color:#8a5a00}.badge.s-П{background:#fde7e5;color:#b3261e}
+.card .actions{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.empty{color:#8a97a5;font-size:14px;padding:20px;text-align:center}
+.reqcard{background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:14px;margin-bottom:12px}
+.reqcard .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.reqcard .head b{font-size:16px}
+.reqcard .meta{font-size:13px;color:#5a6b7d;margin-top:4px;line-height:1.5}
+.matchbox{margin-top:10px;border-top:1px dashed #c8d2dd;padding-top:10px}
+.miniobj{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f6f8fa;border:1px solid #dde3ea;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px;flex-wrap:wrap}
+#overlay{position:fixed;inset:0;background:rgba(10,20,35,.72);display:none;z-index:50;overflow:auto;padding:20px}
+#overlay.show{display:flex;justify-content:center;align-items:flex-start}
+#modal{background:#fff;border-radius:14px;max-width:860px;width:100%;padding:18px;position:relative}
+#modal .x{position:absolute;top:10px;right:12px;font-size:22px;background:none;border:none;cursor:pointer;color:#5a6b7d}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:100;cursor:zoom-out}
+#lightbox.show{display:flex;justify-content:center;align-items:center}
+#lightbox img{max-width:96%;max-height:96%}
+.gal-main{width:100%;height:380px;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#e3e9ef;display:block}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumbs img{width:86px;height:62px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+.thumbs img.on{border-color:#0d3b66}
+.ptable{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+.ptable td{padding:6px 8px;border-bottom:1px solid #eef2f6;vertical-align:top}
+.ptable td:first-child{color:#5a6b7d;width:180px}
+.ownerbox{background:#eef4fb;border:1px solid #c9dcf2;border-radius:10px;padding:12px;margin-top:12px;font-size:14px}
+.ownerbox a{color:#0d3b66;font-weight:700;text-decoration:none}
+.descbox{margin-top:10px;font-size:14px;line-height:1.55;white-space:pre-wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2b3a;color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;z-index:200;display:none;max-width:90%}
+.toast.err{background:#b3261e}
+.hint{font-size:12.5px;color:#5a6b7d;margin-top:8px;line-height:1.5}
+video.vdemo{width:100%;max-height:380px;border-radius:10px;background:#000}
+iframe.vdemo{width:100%;height:380px;border:none;border-radius:10px}
+.othersel{display:none;margin-top:4px}
+@media(max-width:640px){.filters{grid-template-columns:1fr 1fr}}
+.refs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ref-block{border:1px solid #dde3ea;border-radius:10px;padding:10px}
+.ref-block h3{font-size:14px;margin:0 0 8px;color:#0d3b66}
+.ref-row{display:flex;gap:6px;margin-bottom:8px}
+.ref-row input{flex:1;min-width:0;padding:6px 8px;border:1px solid #ccd5df;border-radius:6px;font-size:13px}
+.chips{line-height:2}
+.chip{display:inline-block;padding:3px 9px;border-radius:14px;font-size:12px;margin:2px 4px 2px 0;background:#eef2f6;color:#40566d}
+.chip.custom{background:#e3f4e8;color:#1c6b38;font-weight:700}
+.chip-x{margin-left:6px;cursor:pointer;font-weight:700}
+.ref-btn-mini{padding:5px 10px;font-size:12px}
+.ref-defs{font-size:11px;color:#7b8794;margin-top:4px}
+.ref-std-actions{margin-top:8px}
+</style></head><body>
+
+<header><h1>Каталог недвижимости — Грузия</h1><div class="sub">Батуми · Тбилиси · все районы и ЖК. Данные сохраняются автоматически.</div>
+<nav>
+<button id="tab-btn-objects" onclick="showTab('objects')">🏠 Объекты</button>
+<button id="tab-btn-add" onclick="showTab('add')">➕ Добавить объект</button>
+<button id="tab-btn-requests" onclick="showTab('requests')">👤 Заявки покупателей</button>
+<button id="tab-btn-data" onclick="showTab('data')">💾 Данные</button>
+<button id="tab-btn-refs" onclick="showTab('refs')">📚 Справочники</button>
+</nav></header>
+<main>
+<section id="tab-objects">
+ <div class="panel">
+  <div class="filters">
+   <div class="field"><label>Город</label><select id="q-city"></select></div>
+   <div class="field"><label>Район</label><select id="q-district"></select></div>
+   <div class="field"><label>ЖК</label><select id="q-complex"></select></div>
+   <div class="field"><label>Тип объекта</label><select id="q-type"></select></div>
+   <div class="field"><label>Комнат</label><select id="q-rooms"></select></div>
+   <div class="field"><label>Отопление</label><select id="q-heating"></select></div>
+   <div class="field"><label>Ремонт</label><select id="q-repair"></select></div>
+   <div class="field"><label>Статус</label><select id="q-status"></select></div>
+   <div class="field"><label>Валюта цены</label><select id="q-currency"><option value="any">₾ и $</option><option value="GEL">₾ лари</option><option value="USD">$ доллары</option></select></div>
+   <div class="field"><label>Цена от <span id="cur-l1"></span></label><input id="q-pmin" type="text" inputmode="decimal" placeholder="0"></div>
+   <div class="field"><label>Цена до <span id="cur-l2"></span></label><input id="q-pmax" type="text" inputmode="decimal" placeholder="∞"></div>
+   <div class="field"><label>Площадь от, м²</label><input id="q-amin" type="text" inputmode="decimal" placeholder="0"></div>
+   <div class="field" style="grid-column:span 2"><label>Поиск (адрес, ЖК, описание)</label><input id="q-search" type="text" placeholder="например: вид на море"></div>
+   <div class="field"><label>Сортировка</label><select id="q-sort"><option value="new">сначала новые</option><option value="pup">цена ↑</option><option value="pdown">цена ↓</option><option value="area">площадь ↓</option></select></div>
+   <div class="field" style="align-self:end"><button class="btn btn-ghost" onclick="resetFilters()">Сбросить фильтры</button></div>
+  </div>
+ </div>
+ <div id="obj-list" class="cards"></div>
+</section>
+
+<section id="tab-add">
+ <div class="panel"><h2 id="form-title">Новый объект</h2>
+  <div class="filters">
+   <div class="field"><label>Город *</label><select id="f-city"></select><input id="f-city-other" class="othersel" type="text" placeholder="Введите название города"></div>
+   <div class="field"><label>Район</label><select id="f-district"></select><input id="f-district-other" class="othersel" type="text" placeholder="Введите название района"></div>
+   <div class="field"><label>Название ЖК</label><select id="f-complex"></select><input id="f-complex-other" class="othersel" type="text" placeholder="Введите название ЖК"></div>
+   <div class="field"><label>Тип объекта *</label><select id="f-type"></select><input id="f-type-other" class="othersel" type="text" placeholder="Введите тип"></div>
+   <div class="field"><label>Тип комнат *</label><select id="f-rooms"></select><input id="f-rooms-other" class="othersel" type="text" placeholder="Введите тип комнат"></div>
+   <div class="field"><label>Площадь, м² *</label><input id="f-area" type="text" inputmode="decimal" placeholder="например 45"></div>
+   <div class="field"><label>Этаж</label><input id="f-floor" type="text" inputmode="numeric"></div>
+   <div class="field"><label>Этажей в доме</label><input id="f-floors" type="text" inputmode="numeric"></div>
+   <div class="field"><label>Цена *</label><input id="f-price" type="text" inputmode="decimal" placeholder="например 52000"></div>
+   <div class="field"><label>Валюта *</label><select id="f-currency"><option value="USD">$ доллары</option><option value="GEL">₾ лари</option></select></div>
+   <div class="field"><label>Отопление / газ</label><select id="f-heating"></select><input id="f-heating-other" class="othersel" type="text" placeholder="Введите вариант"></div>
+   <div class="field"><label>Ремонт</label><select id="f-repair"></select><input id="f-repair-other" class="othersel" type="text" placeholder="Введите вариант"></div>
+   <div class="field"><label>Статус</label><select id="f-status"></select><input id="f-status-other" class="othersel" type="text" placeholder="Введите статус"></div>
+   <div class="field"><label>Адрес (улица, ориентир)</label><input id="f-address" type="text"></div>
+   <div class="field" style="grid-column:span 2"><label>Описание объекта</label><textarea id="f-desc" placeholder="Все подробности: вид, мебель, инфраструктура, нюансы..."></textarea></div>
+   <div class="field" style="grid-column:span 2"><label>Фото (имена файлов или ссылки через запятую)</label><input id="f-photos" type="text" placeholder="obj1_1.jpg, obj1_2.jpg"></div>
+   <div class="field"><button class="btn btn-ghost" onclick="document.getElementById('photo-input').click()">📷 Выбрать фото с компьютера</button><input id="photo-input" type="file" accept="image/*" multiple style="display:none" onchange="pickPhotos(this)"></div>
+   <div class="field" style="grid-column:span 2"><label>Видео (ссылка YouTube или имя файла)</label><input id="f-video" type="text"></div>
+   <div class="field"><label>Собственник (ФИО)</label><input id="f-owner" type="text"></div>
+   <div class="field"><label>Телефон собственника</label><input id="f-ownerPhone" type="text"></div>
+   <div class="field" style="grid-column:span 2"><label>Примечания по документам / нюансы</label><input id="f-notes" type="text"></div>
+  </div>
+  <div class="actions-row"><button class="btn btn-primary" onclick="saveObject()">💾 Сохранить объект</button><button class="btn btn-ghost" onclick="clearObjForm()">Очистить форму</button></div>
+  <div class="hint">Фото и видеофайлы держите в той же папке, где лежит этот HTML-файл, и указывайте их имена через запятую. Ссылки на фото в интернете тоже работают. Дата добавления фиксируется автоматически и не меняется при редактировании.</div>
+ </div>
+</section>
+
+<section id="tab-requests">
+ <div class="panel"><h2>Новая заявка покупателя</h2>
+  <div class="filters">
+   <div class="field"><label>Имя покупателя *</label><input id="rq-name" type="text"></div>
+   <div class="field"><label>Телефон</label><input id="rq-phone" type="text"></div>
+   <div class="field"><label>Контакты (Telegram, WhatsApp)</label><input id="rq-contacts" type="text"></div>
+   <div class="field"><label>Город</label><select id="rq-city"></select><input id="rq-city-other" class="othersel" type="text" placeholder="Введите город"></div>
+   <div class="field"><label>Район</label><select id="rq-district"></select><input id="rq-district-other" class="othersel" type="text" placeholder="Введите район"></div>
+   <div class="field"><label>ЖК</label><select id="rq-complex"></select><input id="rq-complex-other" class="othersel" type="text" placeholder="Введите ЖК"></div>
+   <div class="field"><label>Тип объекта</label><select id="rq-type"></select><input id="rq-type-other" class="othersel" type="text" placeholder="Введите тип"></div>
+   <div class="field"><label>Тип комнат</label><select id="rq-rooms"></select><input id="rq-rooms-other" class="othersel" type="text" placeholder="Введите тип"></div>
+   <div class="field"><label>Ремонт</label><select id="rq-repair"></select><input id="rq-repair-other" class="othersel" type="text" placeholder="Введите вариант"></div>
+   <div class="field"><label>Отопление</label><select id="rq-heating"></select><input id="rq-heating-other" class="othersel" type="text" placeholder="Введите вариант"></div>
+   <div class="field"><label>Валюта бюджета</label><select id="rq-currency"><option value="any">любая (сравнение в ₾)</option><option value="GEL">₾ лари</option><option value="USD">$ доллары</option></select></div>
+   <div class="field"><label>Бюджет от</label><input id="rq-bmin" type="text" inputmode="decimal"></div>
+   <div class="field"><label>Бюджет до</label><input id="rq-bmax" type="text" inputmode="decimal"></div>
+   <div class="field"><label>Площадь от, м²</label><input id="rq-amin" type="text" inputmode="decimal"></div>
+   <div class="field" style="grid-column:span 2"><label>Примечания по покупателю</label><input id="rq-notes" type="text"></div>
+  </div>
+  <div class="actions-row"><button class="btn btn-primary" onclick="saveRequest()">💾 Сохранить заявку</button><button class="btn btn-ghost" onclick="clearReqForm()">Очистить</button></div>
+  <div class="hint">Заявки сохраняются с датой обращения и контактами. Кнопка «Подобрать объекты» покажет подходящие варианты из каталога. Объекты со статусом «Продан» в подбор не попадают.</div>
+ </div>
+ <div id="req-list"></div>
+</section>
+
+<section id="tab-data">
+ <div class="panel"><h2>Перенос и резервная копия</h2>
+  <div class="hint">Данные хранятся в браузере этого компьютера. Перенос: «Показать все данные» → «Копировать всё», на другом компьютере вставьте в поле и нажмите «Применить». Рекомендую периодически сохранять копию в текстовый файл.</div>
+  <div class="actions-row">
+   <button class="btn btn-ghost" onclick="showData()">Показать все данные</button>
+   <button class="btn btn-ghost" onclick="copyData()">Копировать всё</button>
+   <button class="btn btn-primary" onclick="applyData()">Применить (заменить из поля)</button>
+   <button class="btn btn-ghost" onclick="loadDemo()">Загрузить демо-данные</button>
+   <button class="btn btn-danger" onclick="wipeData()">Удалить все данные</button>
+  </div>
+  <textarea id="data-area" style="width:100%;min-height:220px;margin-top:12px;font-size:12px"></textarea>
+ </div>
+</section>
+<section id="tab-refs">
+ <div class="panel"><h2>📚 Справочники</h2>
+  <div class="hint">Добавляйте свои города, районы, ЖК и другие значения — они сразу появятся во всех выпадающих списках каталога. Ваши добавления — зелёные чипы, удаляются крестиком. Стандартные значения — серые, их удалить нельзя. Справочники переносятся вместе с каталогом через вкладку «Данные».</div>
+  <div id="refs-wrap"></div>
+ </div>
+</section>
+</main>
+
+<div id="overlay" onclick="if(event.target===this)closeModal()"><div id="modal"><button class="x" onclick="closeModal()">✕</button><div id="modal-body"></div></div></div>
+<div id="lightbox" onclick="this.classList.remove('show')"><img id="lb-img" src=""></div>
+<div id="toast" class="toast"></div>
+
+<script>
+var DEMO={"objects": [{"id": "o1", "type": "Квартира", "city": "Батуми", "district": "Новый бульвар", "complex": "Orbi City", "rooms": "Студия", "area": 35, "floor": 20, "floors": 27, "price": 52000, "currency": "USD", "heating": "Центральное", "repair": "Ремонт с мебелью и техникой", "status": "В продаже", "address": "ул. Леха и Марии Качиньских, 7", "description": "Студия с панорамным видом на море и бульвар. Полностью укомплектована мебелью и техникой, готова к заселению или сдаче в аренду.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231e3a5f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a90c2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%92%D0%B8%D0%B4%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D1%80%D0%B5%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E", "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232a5f8f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237ab8d9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%A1%D1%82%D1%83%D0%B4%D0%B8%D1%8F%20%C2%B7%20Orbi%20City%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "owner": "Нино Гелашвили", "ownerPhone": "+995 555 12 34 56", "notes": "Документы в порядке, один собственник", "createdAt": "2026-11-10T10:30:00"}, {"id": "o2", "type": "Квартира", "city": "Батуми", "district": "Новый бульвар", "complex": "Orbi City", "rooms": "Студия", "area": 32.5, "floor": 14, "floors": 27, "price": 48500, "currency": "USD", "heating": "Центральное", "repair": "Ремонт с мебелью и техникой", "status": "Бронь", "address": "ул. Леха и Марии Качиньских, 7", "description": "Студия в сданном корпусе Orbi City. Входные двери, окна, санузел готовы. Мебель от собственника — по договорённости.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232a5f8f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%237ab8d9%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%A1%D1%82%D1%83%D0%B4%D0%B8%D1%8F%20%C2%B7%20Orbi%20City%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Георгий Абрамидзе", "ownerPhone": "+995 577 98 76 54", "notes": "Бронь от другого агента, проверять актуальность", "createdAt": "2026-11-18T14:05:00"}, {"id": "o3", "type": "Квартира", "city": "Батуми", "district": "Химшиашвили", "complex": "BST", "rooms": "1+1", "area": 55, "floor": 9, "floors": 17, "price": 150000, "currency": "GEL", "heating": "Индивидуальное отопление", "repair": "Зелёный каркас", "status": "Бронь", "address": "ул. Химшиашвили, 15", "description": "Просторная 1+1 в ЖК BST, зелёный каркас. Высокие потолки, панорамные окна. Сдача корпуса — IV квартал 2027.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%233d5a3d%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238fbf6f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Мариам Беридзе", "ownerPhone": "+995 599 33 22 11", "notes": "Первый взнос 30%, рассрочка от застройщика", "createdAt": "2026-11-22T09:45:00"}, {"id": "o4", "type": "Квартира", "city": "Батуми", "district": "Новый бульвар", "complex": "Orbi City", "rooms": "2+1", "area": 68, "floor": 11, "floors": 27, "price": 89000, "currency": "USD", "heating": "Центральное", "repair": "Чёрный каркас", "status": "В продаже", "address": "ул. Леха и Марии Качиньских, 5", "description": "Двухкомнатная с видом на море в Orbi City. Чёрный каркас, все коммуникации заведены. Рядом метро-парковка и бульвар.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231e3a5f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a90c2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%92%D0%B8%D0%B4%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D1%80%D0%B5%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Леван Чхаидзе", "ownerPhone": "+995 571 45 67 89", "notes": "Возможен торг при 100% оплате", "createdAt": "2026-11-25T16:20:00"}, {"id": "o5", "type": "Квартира", "city": "Батуми", "district": "Аджали", "complex": "Batumi Garden", "rooms": "2+1", "area": 62, "floor": 7, "floors": 16, "price": 98500, "currency": "USD", "heating": "Котёл", "repair": "Ремонт с мебелью и техникой", "status": "В продаже", "address": "ул. Аджали, 42", "description": "2+1 в закрытом комплексе с бассейном и парком. Котельная в доме — независимость от центрального отопления. Полный ремонт с техникой.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%233d5a3d%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238fbf6f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%9A%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E", "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%231e3a5f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%234a90c2%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%92%D0%B8%D0%B4%20%D0%BD%D0%B0%20%D0%BC%D0%BE%D1%80%D0%B5%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Софо Джапаридзе", "ownerPhone": "+995 595 11 44 22", "notes": "Двое собственников, согласие оформлено нотариально", "createdAt": "2026-11-28T11:10:00"}, {"id": "o6", "type": "Дом", "city": "Гонио", "district": "Гонио", "complex": "", "rooms": "Дом", "area": 180, "floor": 2, "floors": 2, "price": 210000, "currency": "USD", "heating": "Котёл", "repair": "Ремонт с мебелью и техникой", "status": "В продаже", "address": "ул. Андрея Первозванного, 8", "description": "Двухэтажный дом в 600 м от моря. 5 комнат, участок 400 м², автономный котёл, летняя кухня. Полностью меблирован.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236b4a2a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c99a5f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%94%D0%BE%D0%BC%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Теймураз Киладзе", "ownerPhone": "+995 558 70 05 05", "notes": "Зелёный уголок (постройка до 2012 г.), документы готовы", "createdAt": "2026-12-01T13:40:00"}, {"id": "o7", "type": "Квартира", "city": "Тбилиси", "district": "Ваке", "complex": "", "rooms": "1+1", "area": 48, "floor": 5, "floors": 9, "price": 65000, "currency": "USD", "heating": "Центральное", "repair": "Белый каркас", "status": "В продаже", "address": "ул. Важа-Пшавела, 21", "description": "1+1 в Ваке, тихий двор, рядом парк и метро. Белый каркас: выровненные стены, стяжка, электрика под ключ.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236b3a2a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23d99a6f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%A2%D0%B1%D0%B8%D0%BB%D0%B8%D1%81%D0%B8%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Кетеван Меликишвили", "ownerPhone": "+995 555 60 70 80", "notes": "Регистрация в НПЗ — оригиналы на руках", "createdAt": "2026-11-15T10:00:00"}, {"id": "o8", "type": "Квартира", "city": "Тбилиси", "district": "Сабуртали", "complex": "", "rooms": "Студия", "area": 28, "floor": 8, "floors": 14, "price": 95000, "currency": "GEL", "heating": "Индивидуальное отопление", "repair": "Чёрный каркас", "status": "В продаже", "address": "ул. Векус-Пшавела, 44", "description": "Компактная студия в новостройке Сабуртали. Индивидуальное отопление заведено. Идеально под сдачу в аренду.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236b3a2a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23d99a6f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%A2%D0%B1%D0%B8%D0%BB%D0%B8%D1%81%D0%B8%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Давид Ломтадзе", "ownerPhone": "+995 599 12 12 12", "notes": "Рассрочка 18 месяцев без процентов", "createdAt": "2026-11-30T08:15:00"}, {"id": "o9", "type": "Участок", "city": "Кобулети", "district": "Кобулети", "complex": "", "rooms": "Участок", "area": 600, "floor": "", "floors": "", "price": 55000, "currency": "GEL", "heating": "Нет", "repair": "Чёрный каркас", "status": "В продаже", "address": "ул. Агарского, 3", "description": "Участок 600 м² в 900 м от моря, Кобулети. Коммуникации по границе. Назначение — ИЖС, до 3 этажей.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%234a6b3a%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a3c96f%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BE%D0%BA%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Заза Кобахидзе", "ownerPhone": "+995 577 55 55 55", "notes": "Кадастровая регистрация — 2024 г., чистая", "createdAt": "2026-12-02T09:00:00"}, {"id": "o10", "type": "Коммерческое", "city": "Батуми", "district": "Старый город", "complex": "", "rooms": "Коммерческое", "area": 85, "floor": 1, "floors": 4, "price": 150000, "currency": "USD", "heating": "Центральное", "repair": "Ремонт с мебелью и техникой", "status": "В продаже", "address": "ул. Мемеда Абашидзе, 12", "description": "Помещение на первой линии Старого города, витражные окна, высокий трафик. Под кафе или бутик-отель.", "photos": ["data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27420%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235a3a5f%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23bf7ab8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27420%27%20fill%3D%27url%28%23g%29%27/%3E%3Ctext%20x%3D%27320%27%20y%3D%27200%27%20font-family%3D%27Arial%27%20font-size%3D%2730%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20font-weight%3D%27bold%27%3E%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D1%80%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%3C/text%3E%3Ctext%20x%3D%27320%27%20y%3D%27240%27%20font-family%3D%27Arial%27%20font-size%3D%2716%27%20fill%3D%27white%27%20text-anchor%3D%27middle%27%20opacity%3D%270.85%27%3E%D0%B4%D0%B5%D0%BC%D0%BE-%D1%84%D0%BE%D1%82%D0%BE%20%E2%80%94%20%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B8%D1%82%D0%B5%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%3C/text%3E%3C/svg%3E"], "video": "", "owner": "Акаки Церетели", "ownerPhone": "+995 591 00 11 22", "notes": "Прописан арендатор до мая 2027 — уточнять при продаже", "createdAt": "2026-12-01T17:25:00"}], "requests": [{"id": "r1", "name": "Гочи Меладзе", "phone": "+995 555 21 43 65", "contacts": "Telegram: @gocha_m", "city": "Батуми", "district": "", "complex": "Orbi City", "type": "Квартира", "rooms": "Студия", "repair": "", "heating": "", "currency": "USD", "budgetMin": "", "budgetMax": "65000", "areaMin": "", "notes": "Инвестиция под сдачу, интересует вид на море", "createdAt": "2026-11-20T12:00:00"}, {"id": "r2", "name": "Анна Ковалёва", "phone": "+995 555 89 12 34", "contacts": "WhatsApp: +995 555 89 12 34", "city": "Батуми", "district": "", "complex": "", "type": "Квартира", "rooms": "1+1", "repair": "", "heating": "", "currency": "GEL", "budgetMin": "", "budgetMax": "160000", "areaMin": "45", "notes": "Для переезда с семьёй, нужен ремонт сразу", "createdAt": "2026-11-26T18:30:00"}, {"id": "r3", "name": "Давид Бериашвили", "phone": "+995 599 77 88 99", "contacts": "Telegram: @dberiashvili", "city": "Гонио", "district": "", "complex": "", "type": "Дом", "rooms": "", "repair": "", "heating": "", "currency": "USD", "budgetMin": "", "budgetMax": "250000", "areaMin": "120", "notes": "Дом для постоянного проживания, близко к морю", "createdAt": "2026-12-01T10:50:00"}]};
+
+var GDB=null;
+var RATE=2.7, DBKEY='ge_catalog_v1', editObjId=null, editReqId=null;
+var CITIES=['Батуми','Тбилиси','Кутаиси','Гонио','Кобулети','Уреки','Чакви','Махинджаури'];
+var DISTRICTS={
+ 'Батуми':['Химшиашвили','Бони','Аджали','Новый бульвар','Старый город','Махинджаури','Зелёный Мыс','Чайка','Алидже','Багратиони'],
+ 'Тбилиси':['Ваке','Сабуртали','Дидубе','Исани','Мтацминда','Глдани','Центр'],
+ 'Кутаиси':['Центр','Агмашенебели'],
+ 'Гонио':['Гонио'],'Кобулети':['Кобулети'],'Уреки':['Уреки'],'Чакви':['Чакви'],'Махинджаури':['Махинджаури']};
+var COMPLEXES=['BST','Orbi City','Orbi Twin Towers','Batumi Garden','Sapphire','Panorama','Ali & Nino','Freedom','Батуми Тауэрс'];
+var TYPES=['Квартира','Дом','Участок','Коммерческое'];
+var ROOMS=['Студия','1+1','2+1','3+1','4+1','Дом','Участок','Коммерческое'];
+var HEATING=['Индивидуальное отопление','Котёл','Центральное','Нет'];
+var REPAIR=['Чёрный каркас','Белый каркас','Зелёный каркас','Ремонт с мебелью и техникой'];
+var STATUS=['В продаже','Бронь','Продан'];
+
+function storage(){try{var s=window.localStorage;var t='__t';s.setItem(t,'1');s.removeItem(t);return s;}catch(e){return null;}}
+var STORE=null;
+try{STORE=(typeof window!=='undefined')?storage():null;}catch(e){STORE=null;}
+function db(){if(!GDB){var raw=null;try{raw=STORE?STORE.getItem(DBKEY):null;}catch(e){raw=null;}
+ if(raw){try{GDB=JSON.parse(raw);}catch(e){GDB=null;}}
+ if(!GDB){GDB=JSON.parse(JSON.stringify(DEMO));}
+ if(!GDB.objects)GDB.objects=[];if(!GDB.requests)GDB.requests=[];if(GDB.refs&&typeof GDB.refs==='object'){REF_FIELDS.forEach(function(k2){if(!Array.isArray(GDB.refs[k2]))GDB.refs[k2]=[];});}else{GDB.refs={};}}
+ return GDB;}
+function save(){try{if(STORE)STORE.setItem(DBKEY,JSON.stringify(db()));}catch(e){toast('Не удалось сохранить данные в память браузера — работаем без автосохранения',true);}}
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function num(v){v=String(v==null?'':v).replace(/\s/g,'').replace(/,/g,'.');if(v==='')return null;var n=parseFloat(v);return isNaN(n)?null:n;}
+function fmtMoney(p,cur){return String(p).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(cur==='USD'?' $':' ₾');}
+function fmtDate(iso){if(!iso)return '';var d=new Date(iso);if(isNaN(d.getTime()))return '';var m=String(d.getMonth()+1);if(m.length<2)m='0'+m;var dd=String(d.getDate());if(dd.length<2)dd='0'+dd;return dd+'.'+m+'.'+d.getFullYear();}
+function toGEL(p,cur){return cur==='USD'?p*RATE:p;}
+function curLabel(cur){return cur==='USD'?'$':'₾';}
+
+function collectValues(field){var s={},i,o;var d=db();
+ for(i=0;i<d.objects.length;i++){o=d.objects[i];if(o[field])s[o[field]]=1;}
+ for(i=0;i<d.requests.length;i++){o=d.requests[i];if(o[field])s[o[field]]=1;}
+ return Object.keys(s);}
+
+function fillSelect(sel,field,baseList,current,emptyLabel,withOther){
+ var vals=[],i;
+ if(current&&vals.indexOf(current)===-1)vals.push(current);
+ if(field){collectValues(field).forEach(function(v){if(vals.indexOf(v)===-1)vals.push(v);});}
+ baseList.forEach(function(v){if(vals.indexOf(v)===-1)vals.push(v);});
+ var h='<option value="">'+emptyLabel+'</option>';
+ for(i=0;i<vals.length;i++)h+='<option value="'+esc(vals[i])+'">'+esc(vals[i])+'</option>';
+ if(withOther)h+='<option value="__other__">Другое…</option>';
+ sel.innerHTML=h;
+ if(current){sel.value=current;if(sel.value!==current)sel.value='';}
+}
+function selValue(sel,otherInput){var v=sel.value;if(v==='__other__')return otherInput.value.trim();return v;}
+function setSelect(sel,otherInput,val){
+ fillSelect(sel,sel.dataset.field,sel.dataset.base?JSON.parse(sel.dataset.base):[],val,sel.dataset.empty||'—',true);
+ if(val&&['Батуми','Тбилиси','Кутаиси','Гонио','Кобулети','Уреки','Чакви','Махинджаури'].indexOf(val)===-1){}
+ if(val===undefined)val='';
+ if(sel.value===val){otherInput.value='';otherInput.style.display='none';}
+ else if(val){otherInput.value=val;otherInput.style.display='block';sel.value='__other__';}
+ else{otherInput.value='';otherInput.style.display='none';}
+}
+function bindOther(sel,otherInput){
+ sel.addEventListener('change',function(){if(sel.value==='__other__'){otherInput.style.display='block';otherInput.focus();}else{otherInput.value='';otherInput.style.display='none';}});
+}
+
+function buildBaseOptions(){/* для фильтров — статические списки + значения из данных */
+ fillSelectPlain(document.getElementById('q-city'),refList('city').concat(collectValues('city')),'любой');
+ buildFilterDistricts();
+ fillSelectPlain(document.getElementById('q-complex'),refList('complex').concat(collectValues('complex')),'любой');
+ fillSelectPlain(document.getElementById('q-type'),refList('type').concat(collectValues('type')),'любой');
+ fillSelectPlain(document.getElementById('q-rooms'),refList('rooms').concat(collectValues('rooms')),'любые');
+ fillSelectPlain(document.getElementById('q-heating'),refList('heating').concat(collectValues('heating')),'любое');
+ fillSelectPlain(document.getElementById('q-repair'),refList('repair').concat(collectValues('repair')),'любой');
+ fillSelectPlain(document.getElementById('q-status'),refList('status').concat(collectValues('status')),'любой');
+ fillSelectPlain(document.getElementById('rq-city'),refList('city').concat(collectValues('city')),'—');
+ fillSelectPlain(document.getElementById('rq-type'),refList('type').concat(collectValues('type')),'—');
+ fillSelectPlain(document.getElementById('rq-rooms'),refList('rooms').concat(collectValues('rooms')),'—');
+ fillSelectPlain(document.getElementById('rq-repair'),refList('repair').concat(collectValues('repair')),'—');
+ fillSelectPlain(document.getElementById('rq-heating'),refList('heating').concat(collectValues('heating')),'—');
+ fillSelectPlain(document.getElementById('rq-complex'),refList('complex').concat(collectValues('complex')),'—');
+ // форма объекта — select с «Другое…»
+ var fc=document.getElementById('f-city');
+ fillSelect(fc,'city',refList('city'),'','—',true);
+ var fd=document.getElementById('f-district');fillSelect(fd,'district',refDistricts('Батуми'),'','—',true);
+ fillSelect(document.getElementById('f-complex'),'complex',refList('complex'),'','—',true);
+ fillSelect(document.getElementById('f-type'),'type',refList('type'),'','—',true);
+ fillSelect(document.getElementById('f-rooms'),'rooms',refList('rooms'),'','—',true);
+ fillSelect(document.getElementById('f-heating'),'heating',refList('heating'),'','—',true);
+ fillSelect(document.getElementById('f-repair'),'repair',refList('repair'),'','—',true);
+ fillSelect(document.getElementById('f-status'),'status',refList('status'),'','—',true);
+ bindOther(fc,document.getElementById('f-city-other'));
+ bindOther(fd,document.getElementById('f-district-other'));
+ bindOther(document.getElementById('f-complex'),document.getElementById('f-complex-other'));
+ bindOther(document.getElementById('f-type'),document.getElementById('f-type-other'));
+ bindOther(document.getElementById('f-rooms'),document.getElementById('f-rooms-other'));
+ bindOther(document.getElementById('f-heating'),document.getElementById('f-heating-other'));
+ bindOther(document.getElementById('f-repair'),document.getElementById('f-repair-other'));
+ bindOther(document.getElementById('f-status'),document.getElementById('f-status-other'));
+ // заявки — select с «Другое…»
+ var q=['city','district','complex','type','rooms','repair','heating'];
+ q.forEach(function(k){
+   var sel=document.getElementById('rq-'+k),other=document.getElementById('rq-'+k+'-other');
+   var base=k==='city'?refList('city'):k==='district'?refDistricts(''):k==='complex'?refList('complex'):k==='type'?refList('type'):k==='rooms'?refList('rooms'):k==='repair'?refList('repair'):refList('heating');
+   fillSelect(sel,k,base,'','—',true);
+   bindOther(sel,other);
+ });
+ if(!fc.dataset.bound){fc.dataset.bound='1';fc.addEventListener('change',function(){updateFormDistricts();});}
+ var rqc=document.getElementById('rq-city');if(rqc&&!rqc.dataset.bound){rqc.dataset.bound='1';rqc.addEventListener('change',function(){updateReqDistricts();});}
+}
+function fillSelectPlain(sel,vals,emptyLabel){
+ var uniq=[],i;for(i=0;i<vals.length;i++)if(vals[i]&&uniq.indexOf(vals[i])===-1)uniq.push(vals[i]);
+ var h='<option value="">'+emptyLabel+'</option>';
+ for(i=0;i<uniq.length;i++)h+='<option value="'+esc(uniq[i])+'">'+esc(uniq[i])+'</option>';
+ sel.innerHTML=h;}
+function districtList(city){return refDistricts(city);}
+function updateFormDistricts(){var c=selValue(document.getElementById('f-city'),document.getElementById('f-city-other'));
+ fillSelect(document.getElementById('f-district'),'district',districtList(c),'','—',true);}
+function updateReqDistricts(){var c=selValue(document.getElementById('rq-city'),document.getElementById('rq-city-other'));
+ fillSelect(document.getElementById('rq-district'),'district',districtList(c),'','—',true);}
+function buildFilterDistricts(){var c=document.getElementById('q-city').value;
+ fillSelectPlain(document.getElementById('q-district'),c?districtList(c):collectValues('district'),'любой');}
+
+function buildFilters(o){
+ var g=function(id){return document.getElementById(id).value;};
+ return {city:g('q-city'),district:g('q-district'),complex:g('q-complex'),type:g('q-type'),
+  rooms:g('q-rooms'),heating:g('q-heating'),repair:g('q-repair'),status:g('q-status'),
+  cur:g('q-currency'),pmin:num(g('q-pmin')),pmax:num(g('q-pmax')),amin:num(g('q-amin')),q:g('q-search').trim().toLowerCase()};}
+function passes(o,f){
+ if(f.city&&o.city!==f.city)return false;
+ if(f.district&&o.district!==f.district)return false;
+ if(f.complex&&(o.complex||'')!==f.complex)return false;
+ if(f.type&&o.type!==f.type)return false;
+ if(f.rooms&&o.rooms!==f.rooms)return false;
+ if(f.heating&&o.heating!==f.heating)return false;
+ if(f.repair&&o.repair!==f.repair)return false;
+ if(f.status&&o.status!==f.status)return false;
+ if(f.cur==='any'){var g2=toGEL(o.price,o.currency);
+  if(f.pmin!==null&&g2<f.pmin)return false;if(f.pmax!==null&&g2>f.pmax)return false;}
+ else{if(o.currency!==f.cur)return false;
+  if(f.pmin!==null&&o.price<f.pmin)return false;if(f.pmax!==null&&o.price>f.pmax)return false;}
+ if(f.amin!==null&&o.area<f.amin)return false;
+ if(f.q){var hay=[o.address,o.complex,o.description,o.city,o.district,o.type,o.rooms,o.owner].join(' ').toLowerCase();
+  if(hay.indexOf(f.q)===-1)return false;}
+ return true;}
+function filteredObjects(){var f=buildFilters(),list=db().objects.filter(function(o){return passes(o,f);});
+ var s=document.getElementById('q-sort').value;
+ list.sort(function(a,b){if(s==='new')return String(b.createdAt||'').localeCompare(String(a.createdAt||''));
+  if(s==='pup')return toGEL(a.price,a.currency)-toGEL(b.price,b.currency);
+  if(s==='pdown')return toGEL(b.price,b.currency)-toGEL(a.price,a.currency);
+  if(s==='area')return (b.area||0)-(a.area||0);return 0;});
+ return list;}
+function resetFilters(){['q-city','q-district','q-complex','q-type','q-rooms','q-heating','q-repair','q-status','q-search'].forEach(function(id){document.getElementById(id).value='';});
+ document.getElementById('q-currency').value='any';['q-pmin','q-pmax','q-amin'].forEach(function(id){document.getElementById(id).value='';});
+ updateCurLabels();buildFilterDistricts();renderObjects();}
+function updateCurLabels(){var c=document.getElementById('q-currency').value,l=c==='any'?'':' в '+curLabel(c);
+ document.getElementById('cur-l1').textContent=l;document.getElementById('cur-l2').textContent=l;}
+
+function renderObjects(){
+ var list=filteredObjects(),el=document.getElementById('obj-list'),h='';
+ if(!list.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Ничего не найдено — измените фильтры или добавьте объект.</div>';return;}
+ list.forEach(function(o){
+  var ph=o.photos&&o.photos.length?o.photos[0]:'';
+  var img=ph?(ph.indexOf('demo:')===0?demoImg(ph):'<img src="'+esc(ph)+'" alt="" onerror="this.parentNode.innerHTML=\'📷\'">'):'';
+  if(!img)img='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#8a97a5;font-size:30px">📷</div>';
+  var st=(o.status||'').charAt(0);
+  h+='<div class="card"><div class="ph" onclick="openCard(\''+o.id+'\')">'+img+'</div><div class="info">'
+    +'<div class="price">'+esc(fmtMoney(o.price,o.currency))+'</div>'
+    +'<div class="title">'+esc(o.rooms)+' · '+esc(o.complex||o.type)+'</div>'
+    +'<div class="sub">'+esc(o.city)+(o.district?', '+esc(o.district):'')+'</div>'
+    +'<div class="badges"><span class="badge">'+esc(o.area)+' м²</span>'
+    +(o.floor!==''&&o.floor!=null?'<span class="badge">этаж '+esc(o.floor)+(o.floors?' из '+esc(o.floors):'')+'</span>':'')
+    +(o.heating?'<span class="badge">'+esc(o.heating)+'</span>':'')
+    +(o.repair?'<span class="badge">'+esc(o.repair)+'</span>':'')
+    +'<span class="badge status '+(st==='В'?'s-В':st==='Б'?'s-Б':st==='П'?'s-П':'')+'">'+esc(o.status||'')+'</span>'
+    +'<span class="badge">добавлено '+esc(fmtDate(o.createdAt))+'</span></div>'
+    +'<div class="actions"><button class="btn-mini" onclick="openCard(\''+o.id+'\')">Открыть карточку</button>'
+    +'<button class="btn-mini" onclick="editObject(\''+o.id+'\')">Изменить</button>'
+    +'<button class="btn-mini" onclick="delObject(\''+o.id+'\')">Удалить</button></div></div></div>';});
+ el.innerHTML=h;}
+
+function demoImg(marker){/* метки demo:N уже заменены настоящими data-URI при сборке; на всякий случай — заглушка */
+ return '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#8a97a5;font-size:30px">📷</div>';}
+
+function openCard(id){var o=null,i;db().objects.forEach(function(x){if(x.id===id)o=x;});
+ if(!o)return;
+ var body=document.getElementById('modal-body');
+ var ph=o.photos||[];var first=ph.length?ph[0]:'';
+ var mainImg=first?(first.indexOf('http')===0||first.indexOf('data:')===0||first.indexOf('file:')===0?'<img class="gal-main" id="gal-main" src="'+esc(first)+'" onclick="zoom(\''+esc(first)+'\')" alt="">':'<div class="gal-main" style="display:flex;align-items:center;justify-content:center;color:#8a97a5">📷 '+esc(first)+'</div>'):'<div class="gal-main" style="display:flex;align-items:center;justify-content:center;color:#8a97a5">📷 нет фото</div>';
+ var thumbs='';
+ if(ph.length>1){thumbs='<div class="thumbs">';ph.forEach(function(p,ix){
+   if(p.indexOf('http')===0||p.indexOf('data:')===0||p.indexOf('file:')===0)
+    thumbs+='<img src="'+esc(p)+'" class="'+(ix===0?'on':'')+'" onclick="swapMain(this,\''+esc(p)+'\')" alt="">';});
+  thumbs+='</div>';}
+ var rows=[['Тип объекта',o.type],['Город',o.city],['Район',o.district],['ЖК',o.complex],['Тип комнат',o.rooms],
+  ['Площадь',o.area?o.area+' м²':''],['Этаж',o.floor!==''&&o.floor!=null?o.floor+(o.floors?' из '+o.floors:''):''],
+  ['Отопление / газ',o.heating],['Ремонт',o.repair],['Статус',o.status],['Цена',fmtMoney(o.price,o.currency)],
+  ['Дата добавления',fmtDate(o.createdAt)]];
+ var table='';rows.forEach(function(r){if(r[1]!==''&&r[1]!=null)table+='<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>';});
+ var v=o.video?videoHtml(o.video):'';
+ body.innerHTML=mainImg+thumbs+v
+  +'<table class="ptable">'+table+'</table>'
+  +(o.address?'<div class="descbox"><b>Адрес:</b> '+esc(o.address)+'</div>':'')
+  +(o.description?'<div class="descbox"><b>Описание:</b> '+esc(o.description)+'</div>':'')
+  +(o.notes?'<div class="descbox"><b>Примечания по документам:</b> '+esc(o.notes)+'</div>':'')
+  +'<div class="ownerbox"><b>Собственник:</b> '+esc(o.owner||'—')+' — <a href="tel:'+esc((o.ownerPhone||'').replace(/[^+\d]/g,''))+'">'+esc(o.ownerPhone||'')+'</a></div>'
+  +'<div class="actions-row"><button class="btn btn-primary" onclick="closeModal();editObject(\''+o.id+'\')">Изменить</button>'
+  +'<button class="btn btn-danger" onclick="closeModal();delObject(\''+o.id+'\')">Удалить</button></div>';
+ document.getElementById('overlay').classList.add('show');}
+function swapMain(t,src){var m=document.getElementById('gal-main');if(m)m.src=src;
+ var th=t.parentNode.querySelectorAll('img');th.forEach(function(x){x.classList.remove('on');});t.classList.add('on');}
+function zoom(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('show');}
+function closeModal(){document.getElementById('overlay').classList.remove('show');}
+function videoHtml(v){v=String(v).trim();
+ if(v.indexOf('youtu')>-1){var m=v.match(/(?:v=|be\/|embed\/)([\w-]{6,})/);var id=m?m[1]:v;
+  return '<iframe class="vdemo" src="https://www.youtube.com/embed/'+esc(id)+'" allowfullscreen></iframe>';}
+ if(v.indexOf('http')===0)return '<video class="vdemo" controls src="'+esc(v)+'"></video>';
+ return '<div class="hint">🎬 Видеофайл «'+esc(v)+'» — держите его в папке с каталогом.</div>';}
+
+function pickPhotos(inp){var names=[],i;for(i=0;i<inp.files.length;i++)names.push(inp.files[i].name);
+ var cur=document.getElementById('f-photos').value.trim();
+ document.getElementById('f-photos').value=cur?cur+', '+names.join(', '):names.join(', ');
+ inp.value='';}
+
+function saveObject(){
+ var g=function(id){return document.getElementById(id);};
+ var city=selValue(g('f-city'),g('f-city-other'));
+ var type=selValue(g('f-type'),g('f-type-other'));
+ var rooms=selValue(g('f-rooms'),g('f-rooms-other'));
+ var area=num(g('f-area').value),price=num(g('f-price').value);
+ var miss=[];
+ if(!city)miss.push('город');if(!type)miss.push('тип объекта');if(!rooms)miss.push('тип комнат');
+ if(area===null)miss.push('площадь');if(price===null)miss.push('цена');
+ if(miss.length){toast('Заполните обязательные поля: '+miss.join(', '),true);return;}
+ var obj={
+  id:editObjId||('o'+Date.now()),type:type,city:city,
+  district:selValue(g('f-district'),g('f-district-other')),
+  complex:selValue(g('f-complex'),g('f-complex-other')),
+  rooms:rooms,area:area,
+  floor:g('f-floor').value===''?'':num(g('f-floor').value),
+  floors:g('f-floors').value===''?'':num(g('f-floors').value),
+  price:price,currency:g('f-currency').value,
+  heating:selValue(g('f-heating'),g('f-heating-other')),
+  repair:selValue(g('f-repair'),g('f-repair-other')),
+  status:selValue(g('f-status'),g('f-status-other')),
+  address:g('f-address').value.trim(),
+  description:g('f-desc').value.trim(),
+  photos:g('f-photos').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+  video:g('f-video').value.trim(),
+  owner:g('f-owner').value.trim(),ownerPhone:g('f-ownerPhone').value.trim(),
+  notes:g('f-notes').value.trim()};
+ var prev=null;db().objects.forEach(function(x){if(x.id===editObjId)prev=x;});
+ obj.createdAt=prev?prev.createdAt:new Date().toISOString();
+ if(prev){db().objects=db().objects.map(function(x){return x.id===editObjId?obj:x;});}
+ else db().objects.unshift(obj);
+ editObjId=null;save();clearObjForm();resetFilters();showTab('objects');
+ toast(prev?'Объект обновлён':'Объект добавлен — он первым в списке');}
+function clearObjForm(){['f-city','f-district','f-complex','f-type','f-rooms','f-area','f-floor','f-floors','f-price','f-heating','f-repair','f-status','f-address','f-desc','f-photos','f-video','f-owner','f-ownerPhone','f-notes'].forEach(function(id){document.getElementById(id).value='';});
+ ['f-city','f-district','f-complex','f-type','f-rooms','f-heating','f-repair','f-status'].forEach(function(id){var sel=document.getElementById(id);
+  fillSelect(sel,sel.dataset.field,sel.dataset.base?JSON.parse(sel.dataset.base):[],'', sel.dataset.empty||'—',true);
+  sel.value='';});
+ ['f-city-other','f-district-other','f-complex-other','f-type-other','f-rooms-other','f-heating-other','f-repair-other','f-status-other'].forEach(function(id){var el=document.getElementById(id);el.value='';el.style.display='none';});
+ document.getElementById('f-currency').value='USD';
+ editObjId=null;document.getElementById('form-title').textContent='Новый объект';}
+function editObject(id){var o=null;db().objects.forEach(function(x){if(x.id===id)o=x;});if(!o)return;
+ editObjId=id;document.getElementById('form-title').textContent='Редактирование объекта';
+ var g=function(id2){return document.getElementById(id2);};
+ setSelect(g('f-city'),g('f-city-other'),o.city);updateFormDistricts();
+ setSelect(g('f-district'),g('f-district-other'),o.district||'');
+ setSelect(g('f-complex'),g('f-complex-other'),o.complex||'');
+ setSelect(g('f-type'),g('f-type-other'),o.type);
+ setSelect(g('f-rooms'),g('f-rooms-other'),o.rooms);
+ setSelect(g('f-heating'),g('f-heating-other'),o.heating||'');
+ setSelect(g('f-repair'),g('f-repair-other'),o.repair||'');
+ setSelect(g('f-status'),g('f-status-other'),o.status||'');
+ g('f-area').value=o.area;g('f-floor').value=o.floor==null?'':o.floor;g('f-floors').value=o.floors==null?'':o.floors;
+ g('f-price').value=o.price;g('f-currency').value=o.currency;
+ g('f-address').value=o.address||'';g('f-desc').value=o.description||'';
+ g('f-photos').value=(o.photos||[]).join(', ');g('f-video').value=o.video||'';
+ g('f-owner').value=o.owner||'';g('f-ownerPhone').value=o.ownerPhone||'';g('f-notes').value=o.notes||'';
+ showTab('add');}
+function delObject(id){if(!confirm('Удалить объект? Действие необратимо.'))return;
+ db().objects=db().objects.filter(function(x){return x.id!==id;});save();closeModal();renderObjects();renderRequests();toast('Объект удалён');}
+
+function saveRequest(){
+ var g=function(id){return document.getElementById(id);};
+ var name=g('rq-name').value.trim();
+ if(!name){toast('Укажите имя покупателя',true);return;}
+ var req={id:editReqId||('r'+Date.now()),name:name,
+  phone:g('rq-phone').value.trim(),contacts:g('rq-contacts').value.trim(),
+  city:selValue(g('rq-city'),g('rq-city-other')),
+  district:selValue(g('rq-district'),g('rq-district-other')),
+  complex:selValue(g('rq-complex'),g('rq-complex-other')),
+  type:selValue(g('rq-type'),g('rq-type-other')),
+  rooms:selValue(g('rq-rooms'),g('rq-rooms-other')),
+  repair:selValue(g('rq-repair'),g('rq-repair-other')),
+  heating:selValue(g('rq-heating'),g('rq-heating-other')),
+  currency:g('rq-currency').value,
+  budgetMin:g('rq-bmin').value.trim(),budgetMax:g('rq-bmax').value.trim(),
+  areaMin:g('rq-amin').value.trim(),notes:g('rq-notes').value.trim()};
+ var prev=null;db().requests.forEach(function(x){if(x.id===editReqId)prev=x;});
+ req.createdAt=prev?prev.createdAt:new Date().toISOString();
+ if(prev)db().requests=db().requests.map(function(x){return x.id===editReqId?req:x;});
+ else db().requests.unshift(req);
+ editReqId=null;save();clearReqForm();renderRequests();toast(prev?'Заявка обновлена':'Заявка сохранена');}
+function clearReqForm(){['rq-name','rq-phone','rq-contacts','rq-bmin','rq-bmax','rq-amin','rq-notes'].forEach(function(id){document.getElementById(id).value='';});
+ ['rq-city','rq-district','rq-complex','rq-type','rq-rooms','rq-repair','rq-heating'].forEach(function(id){var sel=document.getElementById(id);
+  fillSelect(sel,'city',sel.dataset.base?JSON.parse(sel.dataset.base):[],'','—',true);sel.value='';
+  var other=document.getElementById(id+'-other');other.value='';other.style.display='none';});
+ document.getElementById('rq-currency').value='any';editReqId=null;}
+function matchesReq(req){
+ return db().objects.filter(function(o){
+  if(o.status==='Продан')return false;
+  if(req.city&&o.city!==req.city)return false;
+  if(req.district&&o.district!==req.district)return false;
+  if(req.complex&&(o.complex||'')!==req.complex)return false;
+  if(req.type&&o.type!==req.type)return false;
+  if(req.rooms&&o.rooms!==req.rooms)return false;
+  if(req.repair&&o.repair!==req.repair)return false;
+  if(req.heating&&o.heating!==req.heating)return false;
+  var mn=num(req.budgetMin),mx=num(req.budgetMax),amin=num(req.areaMin);
+  if(req.currency==='any'){var g=toGEL(o.price,o.currency);
+   if(mn!==null&&g<mn)return false;if(mx!==null&&g>mx)return false;}
+  else{if(o.currency!==req.currency)return false;
+   if(mn!==null&&o.price<mn)return false;if(mx!==null&&o.price>mx)return false;}
+  if(amin!==null&&o.area<amin)return false;
+  return true;});}
+function renderRequests(){
+ var el=document.getElementById('req-list'),h='';
+ if(!db().requests.length){el.innerHTML='<div class="empty">Заявок пока нет — заполните форму выше.</div>';return;}
+ db().requests.forEach(function(r){
+  var params=[];
+  if(r.city)params.push('город: '+r.city);if(r.district)params.push('район: '+r.district);
+  if(r.complex)params.push('ЖК: '+r.complex);if(r.type)params.push('тип: '+r.type);
+  if(r.rooms)params.push(r.rooms);if(r.repair)params.push(r.repair);if(r.heating)params.push(r.heating);
+  var budget='';
+  if(r.budgetMin||r.budgetMax){budget='бюджет: '+(r.budgetMin?fmtMoney(num(r.budgetMin),r.currency==='any'?'GEL':r.currency):'')+(r.budgetMax?' — '+fmtMoney(num(r.budgetMax),r.currency==='any'?'GEL':r.currency):'');
+   if(r.currency==='any')budget+=' (сравнение в ₾)';}
+  if(r.areaMin)params.push('от '+r.areaMin+' м²');
+  h+='<div class="reqcard"><div class="head"><b>'+esc(r.name)+'</b><span class="badge">заявка от '+esc(fmtDate(r.createdAt))+'</span></div>'
+   +'<div class="meta">📞 '+esc(r.phone||'')+(r.contacts?' · '+esc(r.contacts):'')+'</div>'
+   +(params.length?'<div class="meta">'+params.map(esc).join(' · ')+'</div>':'')
+   +(budget?'<div class="meta"><b>'+esc(budget)+'</b></div>':'')
+   +(r.notes?'<div class="meta">💬 '+esc(r.notes)+'</div>':'')
+   +'<div class="actions-row"><button class="btn-mini" onclick="toggleMatches(\''+r.id+'\')">🔍 Подобрать объекты</button>'
+   +'<button class="btn-mini" onclick="editRequest(\''+r.id+'\')">Изменить</button>'
+   +'<button class="btn-mini" onclick="delRequest(\''+r.id+'\')">Удалить</button></div>'
+   +'<div class="matchbox" id="m-'+r.id+'" style="display:none"></div></div>';});
+ el.innerHTML=h;}
+function toggleMatches(id){var box=document.getElementById('m-'+id);
+ if(box.style.display!=='none'){box.style.display='none';return;}
+ var req=null;db().requests.forEach(function(x){if(x.id===id)req=x;});
+ var list=matchesReq(req);
+ var h='';
+ if(!list.length)h='<div class="hint">Подходящих объектов не найдено. Попробуйте расширить требования.</div>';
+ else list.forEach(function(o){
+  h+='<div class="miniobj"><span><b>'+esc(fmtMoney(o.price,o.currency))+'</b> · '+esc(o.rooms)+' · '+esc(o.complex||o.type)+' · '+esc(o.city)+(o.district?', '+esc(o.district):'')+' · '+esc(o.area)+' м² · '+esc(o.repair||'ремонт не указан')+'</span>'
+   +'<button class="btn-mini" onclick="openCard(\''+o.id+'\')">Открыть карточку</button></div>';});
+ box.innerHTML='<b style="font-size:13px">Подходящих объектов: '+list.length+'</b>'+h;
+ box.style.display='block';}
+function editRequest(id){var r=null;db().requests.forEach(function(x){if(x.id===id)r=x;});if(!r)return;
+ editReqId=id;var g=function(id2){return document.getElementById(id2);};
+ g('rq-name').value=r.name;g('rq-phone').value=r.phone||'';g('rq-contacts').value=r.contacts||'';
+ setSelect(g('rq-city'),g('rq-city-other'),r.city||'');updateReqDistricts();
+ setSelect(g('rq-district'),g('rq-district-other'),r.district||'');
+ setSelect(g('rq-complex'),g('rq-complex-other'),r.complex||'');
+ setSelect(g('rq-type'),g('rq-type-other'),r.type||'');
+ setSelect(g('rq-rooms'),g('rq-rooms-other'),r.rooms||'');
+ setSelect(g('rq-repair'),g('rq-repair-other'),r.repair||'');
+ setSelect(g('rq-heating'),g('rq-heating-other'),r.heating||'');
+ g('rq-currency').value=r.currency||'any';g('rq-bmin').value=r.budgetMin||'';g('rq-bmax').value=r.budgetMax||'';
+ g('rq-amin').value=r.areaMin||'';g('rq-notes').value=r.notes||'';
+ showTab('requests');window.scrollTo(0,0);}
+function delRequest(id){if(!confirm('Удалить заявку?'))return;
+ db().requests=db().requests.filter(function(x){return x.id!==id;});save();renderRequests();toast('Заявка удалена');}
+
+function showTab(name){['objects','add','requests','data','refs'].forEach(function(t){
+ document.getElementById('tab-'+t).classList.toggle('active',t===name);
+ document.getElementById('tab-btn-'+t).classList.toggle('active',t===name);});
+ if(name==='objects')renderObjects();if(name==='requests')renderRequests();if(name==='refs')renderRefs();}
+function toast(msg,isErr){var t=document.getElementById('toast');t.textContent=msg;t.classList.toggle('err',!!isErr);t.style.display='block';
+ clearTimeout(window._tt);window._tt=setTimeout(function(){t.style.display='none';},3200);}
+function showData(){document.getElementById('data-area').value=JSON.stringify(db(),null,1);toast('Данные выведены в поле ниже');}
+function copyData(){var ta=document.getElementById('data-area');if(!ta.value)showData();
+ try{if(navigator.clipboard){navigator.clipboard.writeText(ta.value).then(function(){toast('Скопировано в буфер обмена');},function(){ta.select();toast('Нажмите Ctrl+C для копирования');});return;}}catch(e){}
+ ta.select();toast('Нажмите Ctrl+C для копирования');}
+function applyData(){var ta=document.getElementById('data-area').value.trim();
+ if(!ta){toast('Сначала вставьте данные в поле',true);return;}
+ try{var d=JSON.parse(ta);if(!d||!d.objects||!d.requests)throw new Error('формат');
+  db().objects=d.objects;db().requests=d.requests;if(d.refs)db().refs=d.refs;normRefs(db());save();buildBaseOptions();renderObjects();renderRequests();toast('Данные применены');}
+ catch(e){toast('Не удалось разобрать данные: '+e.message,true);}}
+function loadDemo(){db().objects=JSON.parse(JSON.stringify(DEMO.objects));db().requests=JSON.parse(JSON.stringify(DEMO.requests));
+ save();buildBaseOptions();renderObjects();renderRequests();if(document.getElementById('refs-wrap'))renderRefs();toast('Демо-данные загружены');}
+function wipeData(){if(!confirm('Удалить ВСЕ объекты и заявки? Действие необратимо.'))return;
+ db().objects=[];db().requests=[];save();buildBaseOptions();renderObjects();renderRequests();toast('Все данные удалены');}
+
+/* ==== справочники ==== */
+var REF_FIELDS=['city','district','complex','type','rooms','heating','repair','status'];
+var REF_TITLES={city:'Города',district:'Районы',complex:'ЖК',type:'Типы объектов',rooms:'Типы комнат',heating:'Отопление',repair:'Ремонт',status:'Статусы'};
+function allDefaultDistricts(){var s={},c;for(c in DISTRICTS){DISTRICTS[c].forEach(function(v){s[v]=1;});}return Object.keys(s);}
+var DEFAULT_REFS={city:CITIES,district:allDefaultDistricts(),complex:COMPLEXES,type:TYPES,rooms:ROOMS,heating:HEATING,repair:REPAIR,status:STATUS};
+function normRefs(d){if(!d.refs||typeof d.refs!=='object')d.refs={};REF_FIELDS.forEach(function(k){if(!Array.isArray(d.refs[k]))d.refs[k]=[];});return d;}
+function normMerge(list){var out=[],seen={},i,t,k;if(!list)return out;for(i=0;i<list.length;i++){if(typeof list[i]!=='string')continue;t=list[i].trim();if(!t)continue;k=t.toLowerCase();if(!seen[k]){seen[k]=1;out.push(t);}}return out;}
+function refList(field){return normMerge((db().refs[field]||[]).concat(DEFAULT_REFS[field]||[]));}
+function refDistricts(city){return normMerge((db().refs.district||[]).concat(DISTRICTS[city]||[]).concat(collectValues('district')));}
+function refreshOptions(){var ids=['q-city','q-district','q-complex','q-type','q-rooms','q-heating','q-repair','q-status','f-city','f-district','f-complex','f-type','f-rooms','f-heating','f-repair','f-status','rq-city','rq-district','rq-complex','rq-type','rq-rooms','rq-repair','rq-heating'];var keep={},i,s;
+ for(i=0;i<ids.length;i++){s=document.getElementById(ids[i]);if(s)keep[ids[i]]=s.value;}
+ buildBaseOptions();
+ for(i=0;i<ids.length;i++){s=document.getElementById(ids[i]);if(s&&keep[ids[i]]){s.value=keep[ids[i]];if(s.value!==keep[ids[i]])s.value='';}}
+ if(keep['f-city']){document.getElementById('f-city').value=keep['f-city'];}
+ if(keep['f-district']){var fd2=document.getElementById('f-district');fd2.value=keep['f-district'];if(fd2.value!==keep['f-district'])fd2.value='';}
+ if(keep['rq-district']){var rd=document.getElementById('rq-district');rd.value=keep['rq-district'];if(rd.value!==keep['rq-district'])rd.value='';}}
+function renderRefs(){var w=document.getElementById('refs-wrap');if(!w)return;var h='<div class="refs-grid">';
+ REF_FIELDS.forEach(function(f){var custom=(db().refs[f]||[]).slice();var defs=normMerge(DEFAULT_REFS[f]||[]);
+  h+='<div class="ref-block"><h3>'+REF_TITLES[f]+'</h3>';
+  h+='<div class="ref-row"><input type="text" id="ref-in-'+f+'" placeholder="Новое значение" onkeydown="if(event.key===\'Enter\'){addRef(\''+f+'\');event.preventDefault();}"><button class="btn btn-primary ref-btn-mini" onclick="addRef(\''+f+'\')">➕ Добавить</button></div>';
+  h+='<div class="chips">';
+  custom.forEach(function(v,idx){h+='<span class="chip custom">'+esc(v)+'<span class="chip-x" onclick="delRef(\''+f+'\','+idx+')" title="Удалить">✕</span></span>';});
+  defs.forEach(function(v){h+='<span class="chip">'+esc(v)+'</span>';});
+  h+='</div>';
+  if(custom.length)h+='<div class="ref-std-actions"><button class="btn btn-ghost ref-btn-mini" onclick="resetRef(\''+f+'\')">Вернуть стандартные</button></div>';
+  h+='</div>';});
+ h+='</div>';w.innerHTML=h;}
+function addRef(f){var inp=document.getElementById('ref-in-'+f);if(!inp)return;var v=(inp.value||'').trim();if(!v){toast('Введите значение в поле',true);return;}
+ var cur=db().refs[f]||[];for(var i=0;i<cur.length;i++){if(cur[i].toLowerCase()===v.toLowerCase()){toast('Такое значение уже есть в справочнике',true);return;}}
+ var defs=(DEFAULT_REFS[f]||[]).map(function(x){return (x||'').toLowerCase();});
+ if(defs.indexOf(v.toLowerCase())>-1){toast('Это стандартное значение уже есть в списке',true);return;}
+ cur.unshift(v);db().refs[f]=cur;save();refreshOptions();renderRefs();var ni=document.getElementById('ref-in-'+f);if(ni)ni.focus();toast('Добавлено: '+v);}
+function delRef(f,idx){var arr=db().refs[f]||[];if(idx<0||idx>=arr.length)return;var v=arr[idx];
+ if(typeof confirm==='function'&&!confirm('Удалить «'+v+'» из справочника?'))return;
+ arr.splice(idx,1);db().refs[f]=arr;save();refreshOptions();renderRefs();toast('Удалено: '+v);}
+function resetRef(f){db().refs[f]=[];save();refreshOptions();renderRefs();toast('Справочник сброшен к стандартным значениям');}
+
+/* ==== самопроверка логики (работает и без браузера: node katalog.js) ==== */
+function emptyFilters(o){return {city:'',district:'',complex:'',type:'',rooms:'',heating:'',repair:'',status:'',cur:o.cur||'any',pmin:o.pmin||null,pmax:o.pmax||null,amin:o.amin||null,q:''};}
+function selfTests(){
+ var r=[],ok=function(name,cond){r.push((cond?'PASS':'FAIL')+' '+name);};
+ var f1=objectsMatching({cur:'USD',pmin:45000,pmax:60000});ok('USD 45–60k -> o1,o2',JSON.stringify(f1)===JSON.stringify(['o1','o2']));
+ var f2=objectsMatching({cur:'GEL',pmin:100000,pmax:200000});ok('GEL 100–200k -> o3',JSON.stringify(f2)===JSON.stringify(['o3']));
+ var f3=objectsMatching({cur:'any',pmin:100000,pmax:200000});ok('any 100–200k -> o1,o2,o3,o7',JSON.stringify(f3)===JSON.stringify(['o1','o2','o3','o7']));
+ var r1=db().requests.filter(function(x){return x.id==='r1';})[0];
+ ok('r1 -> o1,o2',JSON.stringify(matchIds(r1))===JSON.stringify(['o1','o2']));
+ var r2=db().requests.filter(function(x){return x.id==='r2';})[0];
+ ok('r2 -> o3',JSON.stringify(matchIds(r2))===JSON.stringify(['o3']));
+ var r3=db().requests.filter(function(x){return x.id==='r3';})[0];
+ ok('r3 -> o6',JSON.stringify(matchIds(r3))===JSON.stringify(['o6']));
+ db().refs.city=['Мцхета'];ok('refs: своё значение первым',refList('city')[0]==='Мцхета');
+ db().refs.city=['БАТУМИ','Мцхета'];var ci=refList('city').filter(function(v){return v.toLowerCase()==='батуми';});ok('refs: дубль без учёта регистра — одно значение',ci.length===1&&refList('city').indexOf('Мцхета')>-1);
+ db().refs.district=['Старый район'];ok('refs: район попадает в списки городов',refDistricts('Батуми').indexOf('Старый район')>-1);
+ db().refs.district=['Новый бульвар'];ok('refs: дубль района (данные+справочник) отсеян',refDistricts('Батуми').filter(function(v){return v==='Новый бульвар';}).length===1);
+ db().refs={};normRefs(db());ok('refs: пустые справочники не ломают запуск',Array.isArray(db().refs.city)&&db().refs.city.length===0);
+ console.log(r.join('\n'));if(r.some(function(x){return x.indexOf('FAIL')===0;}))process.exitCode=1;
+}
+function objectsMatching(f){return db().objects.filter(function(o){return passes(o,emptyFilters(f));}).map(function(o){return o.id;});}
+function matchIds(req){return matchesReq(req).map(function(o){return o.id;});}
+
+if(typeof document!=='undefined'){
+ window.addEventListener('error',function(e){toast('Ошибка: '+e.message,true);});
+ try{buildBaseOptions();showTab('objects');}catch(e){toast('Ошибка запуска: '+e.message,true);}
+}else{selfTests();}
+
+</script></body></html>
