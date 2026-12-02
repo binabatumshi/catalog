@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Каталог недвижимости — Грузия</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;color:#1c2333;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:15px}
+header{background:#1f3a5f;color:#fff;padding:14px 20px}
+h1{margin:0 0 10px;font-size:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.15);border:0;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+.tab.active{background:#fff;color:#1f3a5f;font-weight:600}
+main{max-width:1120px;margin:0 auto;padding:16px}
+.panel{display:none}
+.panel.active{display:block}
+.box{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+label.fl{display:block;font-size:12px;color:#5a6473;margin-bottom:3px}
+input,select,textarea{width:100%;padding:7px 8px;border:1px solid #ccd3dd;border-radius:6px;font-size:13px;background:#fff;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.stripe{height:6px}
+.st-ok{background:#2e9e5b}.st-warn{background:#e6a23c}.st-mid{background:#b9732f}.st-off{background:#c0392b}
+.cbody{padding:10px 12px 12px}
+.crow{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ctitle{font-weight:600;font-size:15px}
+.cprice{font-weight:700;color:#1f6f43;white-space:nowrap}
+.cprice.big{font-size:20px;margin:4px 0 8px}
+.cmeta{font-size:13px;color:#42506b;margin-top:2px}
+.cmeta2{font-size:12px;color:#7a8497;margin-top:2px}
+.badge{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:10px;color:#fff;font-size:11px}
+.thumbs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.thumb{width:88px;height:62px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid #dde3ec}
+.bigphoto{width:100%;max-height:360px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+.cbtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:7px;padding:7px 12px;font-size:13px;cursor:pointer;background:#e8ecf3;color:#1c2333}
+.btn-primary{background:#1f6f43;color:#fff}
+.btn-danger{background:#c0392b;color:#fff}
+.close-x{margin-left:auto;background:transparent;color:#42506b;font-size:16px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;overflow:auto;z-index:50}
+.modal.open{display:block}
+.modal-box{background:#fff;max-width:760px;margin:30px auto;border-radius:12px;padding:16px}
+.cardhead{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.ownerbox{background:#f2f6ff;border:1px solid #d8e2f5;border-radius:8px;padding:10px;margin-top:10px}
+.otitle{font-weight:600;margin-bottom:4px}
+.orow{font-size:14px;margin-top:2px}
+.tel{color:#1f6f43;font-weight:600;text-decoration:none}
+.onotes{font-size:13px;color:#5a6473;margin-top:6px}
+.ptable{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.ptable th{width:40%;text-align:left;color:#5a6473;padding:4px 8px 4px 0;border-bottom:1px solid #edf0f5;font-weight:500;vertical-align:top}
+.ptable td{padding:4px 0;border-bottom:1px solid #edf0f5}
+.odesc{margin-top:10px;font-size:14px;line-height:1.5;white-space:pre-line}
+.vwrap{margin-top:10px}
+.reqcard{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:12px}
+.reqhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.reqname{font-weight:600}
+.reqsub{font-size:12px;color:#7a8497;margin-top:2px}
+.reqmeta{font-size:13px;color:#42506b;margin-top:6px}
+.matchbox{margin-top:10px;border-top:1px dashed #ccd3dd;padding-top:10px}
+.matchtitle{font-size:13px;font-weight:600;color:#1f3a5f;margin-bottom:8px}
+.empty{padding:30px;text-align:center;color:#7a8497;background:#fff;border-radius:10px}
+.hidden{display:none!important}
+#errBox{position:fixed;left:50%;transform:translateX(-50%);bottom:70px;background:#3a1d1d;color:#ffd7d7;padding:12px 16px;border-radius:10px;z-index:99;max-width:90%;font-size:13px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:#1f3a5f;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .25s;z-index:99;font-size:13px;pointer-events:none}
+#toast.show{opacity:1}
+.h2t{font-size:16px;font-weight:600;margin:0 0 10px}
+.hint{font-size:12px;color:#7a8497;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>&#127968; Каталог недвижимости — Грузия</h1>
+<div class="tabs">
+<button class="tab active" onclick="switchTab('tab-objs', this)">Объекты</button>
+<button class="tab" onclick="switchTab('tab-add', this)">&#10133; Добавить объект</button>
+<button class="tab" onclick="switchTab('tab-reqs', this)">&#128100; Заявки покупателей</button>
+<button class="tab" onclick="switchTab('tab-data', this)">&#128190; Данные</button>
+</div>
+</header>
+<main>
+<section id="tab-objs" class="panel active">
+<div class="box">
+<div class="grid">
+<div><label class="fl">Город</label><select id="fCity" onchange="renderObjs()"></select></div>
+<div><label class="fl">Район</label><select id="fDistrict" onchange="renderObjs()"></select></div>
+<div><label class="fl">ЖК</label><select id="fJK" onchange="renderObjs()"></select></div>
+<div><label class="fl">Тип объекта</label><select id="fType" onchange="renderObjs()"></select></div>
+<div><label class="fl">Тип комнат</label><select id="fRooms" onchange="renderObjs()"></select></div>
+<div><label class="fl">Отопление</label><select id="fHeat" onchange="renderObjs()"></select></div>
+<div><label class="fl">Ремонт</label><select id="fRen" onchange="renderObjs()"></select></div>
+<div><label class="fl">Статус</label><select id="fStatus" onchange="renderObjs()"></select></div>
+<div><label class="fl">Валюта цены</label><select id="fCur" onchange="renderObjs()"><option value="">любая</option><option value="gel">&#8382; лари</option><option value="usd">$ доллары</option></select></div>
+<div><label class="fl">Цена от</label><input id="fPmin" type="number" oninput="renderObjs()"></div>
+<div><label class="fl">Цена до</label><input id="fPmax" type="number" oninput="renderObjs()"></div>
+<div><label class="fl">Площадь от, м&#178;</label><input id="fAmin" type="number" oninput="renderObjs()"></div>
+<div><label class="fl">Поиск (адрес, ЖК, описание)</label><input id="fSearch" oninput="renderObjs()"></div>
+<div><label class="fl">Сортировка</label><select id="fSort" onchange="renderObjs()"><option value="new">сначала новые</option><option value="priceAsc">цена &#8593;</option><option value="priceDesc">цена &#8595;</option><option value="areaDesc">площадь &#8595;</option></select></div>
+<div><label class="fl">&nbsp;</label><button class="btn" onclick="resetFilters()">Сбросить фильтры</button></div>
+</div>
+</div>
+<div id="objsList"></div>
+</section>
+
+<section id="tab-add" class="panel">
+<div class="box">
+<div class="h2t" id="addTitle">Новый объект</div>
+<div class="grid">
+<div><label class="fl">Город *</label><input id="oCity" list="dlCities" placeholder="Батуми, Тбилиси..."></div>
+<div><label class="fl">Район</label><input id="oDistrict" list="dlDistricts" placeholder="Химшиашвили, Бони..."></div>
+<div><label class="fl">Название ЖК</label><input id="oJK" list="dlJKs" placeholder="BST, Orbi..."></div>
+<div><label class="fl">Тип объекта *</label><select id="oType"></select></div>
+<div><label class="fl">Тип комнат</label><select id="oRooms"></select></div>
+<div><label class="fl">Площадь, м&#178; *</label><input id="oArea" type="number" step="0.1"></div>
+<div><label class="fl">Этаж</label><input id="oFloor" type="number"></div>
+<div><label class="fl">Этажей в доме</label><input id="oFloors" type="number"></div>
+<div><label class="fl">Цена *</label><input id="oPrice" type="number" step="0.01"></div>
+<div><label class="fl">Валюта *</label><select id="oCur"><option value="gel">&#8382; лари</option><option value="usd">$ доллары</option></select></div>
+<div><label class="fl">Отопление / газ</label><select id="oHeat"></select></div>
+<div><label class="fl">Ремонт</label><select id="oRen"></select></div>
+<div><label class="fl">Статус</label><select id="oStatus"></select></div>
+<div style="grid-column:1/-1"><label class="fl">Адрес (улица, ориентир)</label><input id="oAddress"></div>
+<div style="grid-column:1/-1"><label class="fl">Описание объекта</label><textarea id="oDesc"></textarea></div>
+<div style="grid-column:1/-1"><label class="fl">Фото (имена файлов или ссылки через запятую)</label><input id="oPhotos" placeholder="obj1_1.jpg, obj1_2.jpg или https://..."></div>
+<div style="grid-column:1/-1"><button class="btn" onclick="byId('oPhotoPick').click()">&#128247; Выбрать фото с компьютера (подставит имена файлов)</button><input type="file" id="oPhotoPick" accept="image/*" multiple class="hidden" onchange="pickPhotos(this)"></div>
+<div style="grid-column:1/-1"><label class="fl">Видео (ссылка YouTube или имя файла)</label><input id="oVideo" placeholder="https://youtu.be/... или obj1.mp4"></div>
+<div><label class="fl">Собственник (ФИО)</label><input id="oOwner"></div>
+<div><label class="fl">Телефон собственника</label><input id="oOwnerPhone" placeholder="+995 ..."></div>
+<div style="grid-column:1/-1"><label class="fl">Примечания по документам / нюансы</label><textarea id="oNotes"></textarea></div>
+</div>
+<div class="cbtns">
+<button class="btn btn-primary" onclick="saveObj()">&#128190; Сохранить объект</button>
+<button class="btn" onclick="resetForm()">Очистить форму</button>
+</div>
+<div class="hint">&#128161; Фото- и видеофайлы держите в той же папке, где лежит этот HTML-файл, и указывайте их имена через запятую. Ссылки на фото в интернете тоже работают. Все данные сохраняются в браузере автоматически.</div>
+</div>
+</section>
+
+<datalist id="dlCities"><option value="Батуми"></option><option value="Тбилиси"></option><option value="Гонио"></option><option value="Кобулети"></option><option value="Уреки"></option><option value="Чакви"></option><option value="Кутаиси"></option></datalist>
+<datalist id="dlDistricts"><option value="Химшиашвили"></option><option value="Бони"></option><option value="Аджали"></option><option value="Новый бульвар"></option><option value="Старый город"></option><option value="Махинджаури"></option><option value="Зелёный Мыс"></option><option value="Чайка"></option><option value="Гигинта"></option><option value="Руставели"></option><option value="Ваке"></option><option value="Сабуртало"></option><option value="Вазха-Пшавела"></option><option value="Дидубе"></option><option value="Исани"></option></datalist>
+<datalist id="dlJKs"><option value="Orbi City"></option><option value="Orbi Twin Towers"></option><option value="BST (Black Sea Towers)"></option><option value="Batumi Garden"></option><option value="Sapphire"></option><option value="Green Cape"></option><option value="Sky Tower"></option><option value="Panorama Batumi"></option><option value="Alliance Batumi"></option><option value="Times Square"></option></datalist>
+
+<section id="tab-reqs" class="panel">
+<div class="box">
+<div class="h2t">Новая заявка покупателя</div>
+<div class="grid">
+<div><label class="fl">Имя покупателя *</label><input id="rName"></div>
+<div><label class="fl">Телефон</label><input id="rPhone" placeholder="+995 ..."></div>
+<div><label class="fl">Контакты (Telegram, WhatsApp)</label><input id="rContacts"></div>
+<div><label class="fl">Город</label><input id="rCity" list="dlCities"></div>
+<div><label class="fl">Район</label><input id="rDistrict" list="dlDistricts"></div>
+<div><label class="fl">ЖК</label><input id="rJK" list="dlJKs"></div>
+<div><label class="fl">Тип объекта</label><select id="rType"></select></div>
+<div><label class="fl">Тип комнат</label><select id="rRooms"></select></div>
+<div><label class="fl">Ремонт</label><select id="rRen"></select></div>
+<div><label class="fl">Отопление</label><select id="rHeat"></select></div>
+<div><label class="fl">Валюта бюджета</label><select id="rCur"><option value="">любая (сравнение в &#8382;)</option><option value="gel">&#8382; лари</option><option value="usd">$ доллары</option></select></div>
+<div><label class="fl">Бюджет от</label><input id="rBmin" type="number"></div>
+<div><label class="fl">Бюджет до</label><input id="rBmax" type="number"></div>
+<div><label class="fl">Площадь от, м&#178;</label><input id="rAmin" type="number"></div>
+<div style="grid-column:1/-1"><label class="fl">Примечания по покупателю</label><textarea id="rNotes"></textarea></div>
+</div>
+<div class="cbtns">
+<button class="btn btn-primary" onclick="saveReq()">&#128190; Сохранить заявку</button>
+<button class="btn" onclick="resetReqForm()">Очистить</button>
+</div>
+<div class="hint">&#128161; Сохранённые заявки остаются в списке: по каждой можно нажать «Подобрать объекты». Бюджеты сравниваются по курсу 2,7 &#8382;/$. Объекты со статусом «Продан» в подбор не попадают.</div>
+</div>
+<div id="reqsList"></div>
+</section>
+
+<section id="tab-data" class="panel">
+<div class="box">
+<div class="h2t">Перенос и резервная копия</div>
+<p>Данные хранятся в браузере этого компьютера. Чтобы перенести каталог: «Показать все данные» &#8594; «Копировать всё», на другом компьютере вставьте текст в поле и нажмите «Применить».</p>
+<div class="cbtns">
+<button class="btn" onclick="showData()">Показать все данные</button>
+<button class="btn" onclick="copyData()">Копировать всё</button>
+<button class="btn btn-primary" onclick="applyData()">Применить (заменить данные из поля)</button>
+<button class="btn" onclick="loadDemoBtn()">Загрузить демо-данные</button>
+<button class="btn btn-danger" onclick="clearAll()">Удалить все данные</button>
+</div>
+<textarea id="dataBox" style="width:100%;margin-top:10px;min-height:220px;font-family:monospace;font-size:12px"></textarea>
+<div class="hint">&#128161; Рекомендую периодически сохранять копию в текстовый файл — так каталог не потеряется. Демо-фото встроены в файл (метки demo:1...demo:6) и видны без интернета; замените их своими фото через форму.</div>
+</div>
+</section>
+</main>
+
+<div id="cardModal" class="modal" onclick="if(event.target===this)closeCard()"><div class="modal-box" id="cardBody"></div></div>
+<div id="imgOverlay" class="modal" onclick="this.classList.remove('open')"><img id="bigImg" style="max-width:94vw;max-height:94vh;margin:20px auto;display:block;border-radius:8px"></div>
+<div id="errBox" class="hidden"></div>
+<div id="toast"></div>
+
+<script>
+var RATE = 2.7;
+var CITIES = ['Батуми','Тбилиси','Гонио','Кобулети','Уреки','Чакви','Кутаиси'];
+var DISTRICTS = ['Химшиашвили','Бони','Аджали','Новый бульвар','Старый город','Махинджаури','Зелёный Мыс','Чайка','Гигинта','Руставели','Ваке','Сабуртало','Вазха-Пшавела','Дидубе','Исани'];
+var JKS = ['Orbi City','Orbi Twin Towers','BST (Black Sea Towers)','Batumi Garden','Sapphire','Green Cape','Sky Tower','Panorama Batumi','Alliance Batumi','Times Square'];
+var TYPES = ['Квартира','Дом','Участок','Комната','Коммерческая'];
+var ROOMS = ['Студия','1+1','2+1','3+1','4+1','5+'];
+var HEATING = ['Индивидуальное отопление','Котёл','Центральное','Нет'];
+var RENOV = ['Чёрный каркас','Белый каркас','Зелёный каркас','Ремонт с мебелью и техникой'];
+var STATUS = ['В продаже','Бронь','Задаток','Продан'];
+
+var objs = [], reqs = [], nextObjId = 1, nextReqId = 101;
+var editingObjId = null, editingReqId = null, openMatchId = null;
+var DEMO_IMGS = {};
+var toastTimer = null;
+
+function byId(id){ return document.getElementById(id); }
+function esc(s){ return String(s === null || s === undefined ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function fmt(n){ var s = String(Math.round(+n)); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function todayStr(){ var d = new Date(); var m = d.getMonth()+1, day = d.getDate(); return d.getFullYear() + '-' + (m<10?'0':'') + m + '-' + (day<10?'0':'') + day; }
+function storageOk(){ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } }
+var hasLS = storageOk();
+function saveData(){ if(!hasLS) return; try{ localStorage.setItem('katalogGru', JSON.stringify({o:objs, r:reqs, no:nextObjId, nr:nextReqId})); }catch(e){} }
+function loadData(){
+  if(hasLS){
+    try{
+      var raw = localStorage.getItem('katalogGru');
+      if(raw !== null){
+        var d = JSON.parse(raw);
+        objs = d.o || []; reqs = d.r || [];
+        nextObjId = d.no || (objs.length + 1);
+        nextReqId = d.nr || (reqs.length + 101);
+        return;
+      }
+    }catch(e){}
+  }
+  loadDemo();
+}
+function loadDemo(){ buildDemo(); saveData(); }
+function priceInGel(o){ return o.currency === 'usd' ? (+o.price) * RATE : (+o.price); }
+function fmtPrice(o){ return o.currency === 'usd' ? '$' + fmt(o.price) : fmt(o.price) + ' \u20BE'; }
+function statusClass(st){ if(st === 'Бронь') return 'st-warn'; if(st === 'Задаток') return 'st-mid'; if(st === 'Продан') return 'st-off'; return 'st-ok'; }
+function photosOf(o){
+  var out = [];
+  if(!o.photos) return out;
+  var parts = String(o.photos).split(',');
+  for(var i=0;i<parts.length;i++){
+    var p = parts[i].trim();
+    if(!p) continue;
+    if(p.indexOf('demo:') === 0){
+      var k = p.slice(5).trim();
+      if(DEMO_IMGS[k]) out.push(DEMO_IMGS[k]);
+    } else out.push(p);
+  }
+  return out;
+}
+function findObj(id){ for(var i=0;i<objs.length;i++) if(objs[i].id === id) return objs[i]; return null; }
+function findReq(id){ for(var i=0;i<reqs.length;i++) if(reqs[i].id === id) return reqs[i]; return null; }
+function setVal(id, v){
+  var el = byId(id);
+  if(!el) return;
+  var s = (v === undefined || v === null) ? '' : String(v);
+  el.value = s;
+  if(el.value !== s) el.value = '';
+}
+
+function fillSelect(id, items, anyLabel){
+  var el = byId(id);
+  if(!el) return;
+  var html = '<option value="">' + esc(anyLabel || '') + '</option>';
+  for(var i=0;i<items.length;i++) html += '<option value="' + escAttr(items[i]) + '">' + esc(items[i]) + '</option>';
+  el.innerHTML = html;
+}
+function fillAll(){
+  fillSelect('fCity', CITIES, 'любой');
+  fillSelect('fDistrict', DISTRICTS, 'любой');
+  fillSelect('fJK', JKS, 'любой');
+  fillSelect('fType', TYPES, 'любой');
+  fillSelect('fRooms', ROOMS, 'любые');
+  fillSelect('fHeat', HEATING, 'любое');
+  fillSelect('fRen', RENOV, 'любой');
+  fillSelect('fStatus', STATUS, 'любой');
+  fillSelect('oType', TYPES, '— выберите —');
+  fillSelect('oRooms', ROOMS, '— не указано —');
+  fillSelect('oHeat', HEATING, '— не указано —');
+  fillSelect('oRen', RENOV, '— не указано —');
+  fillSelect('oStatus', STATUS, '');
+  setVal('oStatus', 'В продаже');
+  fillSelect('rType', TYPES, 'любой');
+  fillSelect('rRooms', ROOMS, 'любые');
+  fillSelect('rRen', RENOV, 'любой');
+  fillSelect('rHeat', HEATING, 'любое');
+}
+
+function switchTab(name, btn){
+  var panels = document.querySelectorAll('.panel');
+  for(var i=0;i<panels.length;i++) panels[i].classList.remove('active');
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.remove('active');
+  var p = byId(name);
+  if(p) p.classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+function resetFilters(){
+  var ids = ['fCity','fDistrict','fJK','fType','fRooms','fHeat','fRen','fStatus','fCur','fPmin','fPmax','fAmin','fSearch'];
+  for(var i=0;i<ids.length;i++) setVal(ids[i], '');
+  setVal('fSort', 'new');
+  renderObjs();
+}
+
+function getFiltered(){
+  var res = [];
+  var city = byId('fCity').value, dist = byId('fDistrict').value, jk = byId('fJK').value,
+      type = byId('fType').value, rooms = byId('fRooms').value, heat = byId('fHeat').value,
+      ren = byId('fRen').value, st = byId('fStatus').value, cur = byId('fCur').value;
+  var pmin = parseFloat(byId('fPmin').value) || 0;
+  var pmax = parseFloat(byId('fPmax').value) || Infinity;
+  var amin = parseFloat(byId('fAmin').value) || 0;
+  var q = (byId('fSearch').value || '').toLowerCase();
+  for(var i=0;i<objs.length;i++){
+    var o = objs[i];
+    if(city && o.city !== city) continue;
+    if(dist && o.district !== dist) continue;
+    if(jk && o.jk !== jk) continue;
+    if(type && o.type !== type) continue;
+    if(rooms && o.rooms !== rooms) continue;
+    if(heat && o.heating !== heat) continue;
+    if(ren && o.renovation !== ren) continue;
+    if(st && o.status !== st) continue;
+    if(cur){
+      if(o.currency !== cur) continue;
+      if(pmin && (+o.price) < pmin) continue;
+      if(pmax < Infinity && (+o.price) > pmax) continue;
+    } else {
+      var g = priceInGel(o);
+      if(pmin && g < pmin) continue;
+      if(pmax < Infinity && g > pmax) continue;
+    }
+    if(amin && (+o.area || 0) < amin) continue;
+    if(q){
+      var hay = ((o.address||'') + ' ' + (o.jk||'') + ' ' + (o.desc||'') + ' ' + (o.city||'')).toLowerCase();
+      if(hay.indexOf(q) === -1) continue;
+    }
+    res.push(o);
+  }
+  var s = byId('fSort').value;
+  if(s === 'priceAsc') res.sort(function(a,b){ return priceInGel(a) - priceInGel(b); });
+  else if(s === 'priceDesc') res.sort(function(a,b){ return priceInGel(b) - priceInGel(a); });
+  else if(s === 'areaDesc') res.sort(function(a,b){ return (+b.area||0) - (+a.area||0); });
+  else res.sort(function(a,b){ return b.id - a.id; });
+  return res;
+}
+
+function cardHtml(o){
+  var phs = photosOf(o);
+  var thumb = '';
+  var n = Math.min(phs.length, 3);
+  for(var i=0;i<n;i++){
+    thumb += '<img class="thumb" src="' + escAttr(phs[i]) + '" alt="фото" onerror="this.style.display=\'none\'" onclick="showImg(this.src)">';
+  }
+  var meta2 = [];
+  if(o.area) meta2.push(o.area + ' м\u00B2');
+  if(o.floor) meta2.push('этаж ' + o.floor + (o.floors ? '/' + o.floors : ''));
+  if(o.heating) meta2.push(o.heating);
+  if(o.renovation) meta2.push(o.renovation);
+  var loc = [];
+  if(o.city) loc.push(o.city);
+  if(o.district) loc.push(o.district);
+  if(o.jk) loc.push(o.jk);
+  var title = (o.rooms ? o.rooms + ' · ' : '') + (o.type || '');
+  return '<div class="card">'
+    + '<div class="stripe ' + statusClass(o.status) + '"></div>'
+    + '<div class="cbody">'
+    + '<div class="crow"><span class="ctitle">' + esc(title) + '</span>'
+    + '<span class="cprice">' + fmtPrice(o) + '</span></div>'
+    + '<div class="cmeta">' + esc(loc.join(' · ')) + '</div>'
+    + '<div class="cmeta2">' + esc(meta2.join(' · ')) + '</div>'
+    + '<span class="badge ' + statusClass(o.status) + '">' + esc(o.status || 'В продаже') + '</span>'
+    + (thumb ? '<div class="thumbs">' + thumb + '</div>' : '')
+    + '<div class="cbtns">'
+    + '<button class="btn btn-primary" onclick="openCard(' + o.id + ')">Открыть карточку</button>'
+    + '<button class="btn" onclick="editObj(' + o.id + ')">\u270F Изменить</button>'
+    + '<button class="btn btn-danger" onclick="deleteObj(' + o.id + ')">\uD83D\uDDD1</button>'
+    + '</div></div></div>';
+}
+function renderObjs(){
+  var box = byId('objsList');
+  if(!box) return;
+  var res = getFiltered();
+  if(!res.length){ box.innerHTML = '<div class="empty">Ничего не найдено — измените фильтры или добавьте объект через вкладку «Добавить объект».</div>'; return; }
+  var html = '';
+  for(var i=0;i<res.length;i++) html += cardHtml(res[i]);
+  box.innerHTML = '<div class="cards">' + html + '</div>';
+}
+
+function videoHtml(v){
+  if(!v) return '';
+  if(v.indexOf('http') === 0){
+    return '<a class="btn btn-primary" target="_blank" href="' + escAttr(v) + '">\u25B6 Смотреть видео</a>';
+  }
+  return '<video controls src="' + escAttr(v) + '" style="width:100%;border-radius:8px;max-height:340px"></video>';
+}
+function setBig(src){
+  var img = byId('bigPhoto');
+  if(!img) return;
+  img.src = src;
+  img.style.display = 'block';
+}
+function showImg(src){
+  var img = byId('bigImg');
+  img.src = src;
+  byId('imgOverlay').classList.add('open');
+}
+function openCard(id){
+  var o = findObj(id);
+  if(!o) return;
+  var phs = photosOf(o);
+  var big = phs.length ? '<img id="bigPhoto" class="bigphoto" src="' + escAttr(phs[0]) + '" alt="фото" onerror="this.style.display=\'none\'">' : '';
+  var thumbs = '';
+  for(var i=0;i<phs.length;i++){
+    thumbs += '<img class="thumb" src="' + escAttr(phs[i]) + '" alt="фото" onerror="this.style.display=\'none\'" onclick="setBig(this.src)">';
+  }
+  var defs = [
+    ['Город', o.city], ['Район', o.district], ['ЖК', o.jk],
+    ['Тип объекта', o.type], ['Тип комнат', o.rooms],
+    ['Площадь', o.area ? o.area + ' м\u00B2' : ''],
+    ['Этаж', o.floor ? o.floor + (o.floors ? ' из ' + o.floors : '') : ''],
+    ['Цена', fmtPrice(o)], ['Отопление / газ', o.heating], ['Ремонт', o.renovation],
+    ['Статус', o.status], ['Адрес', o.address], ['Дата добавления', o.date]
+  ];
+  var rows = '';
+  for(var i=0;i<defs.length;i++){
+    if(defs[i][1]) rows += '<tr><th>' + esc(defs[i][0]) + '</th><td>' + esc(defs[i][1]) + '</td></tr>';
+  }
+  var tel = (o.ownerPhone || '').replace(/[^+\d]/g, '');
+  var ownerBlock = '';
+  if(o.owner || o.ownerPhone || o.notes){
+    ownerBlock = '<div class="ownerbox"><div class="otitle">Собственник</div>'
+      + (o.owner ? '<div class="orow">\uD83D\uDC64 ' + esc(o.owner) + '</div>' : '')
+      + (tel ? '<div class="orow"><a class="tel" href="tel:' + escAttr(tel) + '">\uD83D\uDCDE ' + esc(o.ownerPhone) + '</a></div>' : '')
+      + (o.notes ? '<div class="onotes">' + esc(o.notes) + '</div>' : '')
+      + '</div>';
+  }
+  var title = (o.rooms ? o.rooms + ' · ' : '') + (o.type || '') + (o.jk ? ' · ' + o.jk : '');
+  byId('cardBody').innerHTML = '<div class="cardhead"><span class="ctitle">' + esc(title) + '</span>'
+    + '<span class="badge ' + statusClass(o.status) + '">' + esc(o.status || 'В продаже') + '</span>'
+    + '<button class="btn close-x" onclick="closeCard()">\u2715</button></div>'
+    + '<div class="cprice big">' + fmtPrice(o) + '</div>'
+    + big
+    + (thumbs ? '<div class="thumbs">' + thumbs + '</div>' : '')
+    + (o.video ? '<div class="vwrap">' + videoHtml(o.video) + '</div>' : '')
+    + '<table class="ptable">' + rows + '</table>'
+    + (o.desc ? '<div class="odesc">' + esc(o.desc) + '</div>' : '')
+    + ownerBlock
+    + '<div class="cbtns"><button class="btn btn-primary" onclick="closeCard();editObj(' + o.id + ')">\u270F Изменить</button>'
+    + '<button class="btn btn-danger" onclick="deleteObj(' + o.id + ')">\uD83D\uDDD1 Удалить</button></div>';
+  byId('cardModal').classList.add('open');
+}
+function closeCard(){ byId('cardModal').classList.remove('open'); }
+
+function pickPhotos(inp){
+  var names = [];
+  for(var i=0;i<inp.files.length;i++) names.push(inp.files[i].name);
+  if(names.length){
+    var cur = byId('oPhotos').value.trim();
+    byId('oPhotos').value = cur ? cur + ', ' + names.join(', ') : names.join(', ');
+  }
+}
+function resetForm(){
+  var ids = ['oCity','oDistrict','oJK','oType','oRooms','oArea','oFloor','oFloors','oPrice','oHeat','oRen','oAddress','oDesc','oPhotos','oVideo','oOwner','oOwnerPhone','oNotes'];
+  for(var i=0;i<ids.length;i++) setVal(ids[i], '');
+  setVal('oCur', 'gel');
+  setVal('oStatus', 'В продаже');
+  editingObjId = null;
+  byId('addTitle').textContent = 'Новый объект';
+}
+function saveObj(){
+  var city = byId('oCity').value.trim();
+  var type = byId('oType').value;
+  var area = parseFloat(byId('oArea').value);
+  var price = parseFloat(byId('oPrice').value);
+  if(!city){ showError('Не заполнено обязательное поле: город'); return; }
+  if(!type){ showError('Не заполнено обязательное поле: тип объекта'); return; }
+  if(!area || area <= 0){ showError('Не заполнено обязательное поле: площадь'); return; }
+  if(!price || price <= 0){ showError('Не заполнено обязательное поле: цена'); return; }
+  var o = {
+    id: editingObjId ? editingObjId : nextObjId++,
+    city: city,
+    district: byId('oDistrict').value.trim(),
+    jk: byId('oJK').value.trim(),
+    type: type,
+    rooms: byId('oRooms').value,
+    area: area,
+    floor: byId('oFloor').value.trim(),
+    floors: byId('oFloors').value.trim(),
+    price: price,
+    currency: byId('oCur').value || 'gel',
+    heating: byId('oHeat').value,
+    renovation: byId('oRen').value,
+    status: byId('oStatus').value || 'В продаже',
+    address: byId('oAddress').value.trim(),
+    desc: byId('oDesc').value.trim(),
+    photos: byId('oPhotos').value.trim(),
+    video: byId('oVideo').value.trim(),
+    owner: byId('oOwner').value.trim(),
+    ownerPhone: byId('oOwnerPhone').value.trim(),
+    notes: byId('oNotes').value.trim(),
+    date: todayStr()
+  };
+  if(editingObjId){
+    for(var i=0;i<objs.length;i++){
+      if(objs[i].id === editingObjId){ o.date = objs[i].date || o.date; objs[i] = o; break; }
+    }
+    editingObjId = null;
+  } else {
+    objs.unshift(o);
+  }
+  saveData();
+  resetForm();
+  resetFilters();
+  switchTab('tab-objs', document.querySelectorAll('.tab')[0]);
+  renderObjs();
+  toast('Объект сохранён и виден в разделе «Объекты»');
+}
+function editObj(id){
+  var o = findObj(id);
+  if(!o) return;
+  editingObjId = id;
+  byId('addTitle').textContent = 'Редактирование объекта #' + id;
+  setVal('oCity', o.city); setVal('oDistrict', o.district); setVal('oJK', o.jk);
+  setVal('oType', o.type); setVal('oRooms', o.rooms); setVal('oArea', o.area);
+  setVal('oFloor', o.floor); setVal('oFloors', o.floors); setVal('oPrice', o.price);
+  setVal('oCur', o.currency || 'gel'); setVal('oHeat', o.heating); setVal('oRen', o.renovation);
+  setVal('oStatus', o.status || 'В продаже'); setVal('oAddress', o.address); setVal('oDesc', o.desc);
+  setVal('oPhotos', o.photos); setVal('oVideo', o.video); setVal('oOwner', o.owner);
+  setVal('oOwnerPhone', o.ownerPhone); setVal('oNotes', o.notes);
+  closeCard();
+  switchTab('tab-add', document.querySelectorAll('.tab')[1]);
+  window.scrollTo(0, 0);
+}
+function deleteObj(id){
+  if(!confirm('Удалить объект?')) return;
+  var out = [];
+  for(var i=0;i<objs.length;i++) if(objs[i].id !== id) out.push(objs[i]);
+  objs = out;
+  saveData();
+  closeCard();
+  renderObjs();
+  toast('Объект удалён');
+}
+
+function resetReqForm(){
+  var ids = ['rName','rPhone','rContacts','rCity','rDistrict','rJK','rType','rRooms','rRen','rHeat','rCur','rBmin','rBmax','rAmin','rNotes'];
+  for(var i=0;i<ids.length;i++) setVal(ids[i], '');
+  editingReqId = null;
+}
+function saveReq(){
+  var name = byId('rName').value.trim();
+  if(!name){ showError('Не заполнено обязательное поле: имя покупателя'); return; }
+  var rq = {
+    id: editingReqId ? editingReqId : nextReqId++,
+    name: name,
+    phone: byId('rPhone').value.trim(),
+    contacts: byId('rContacts').value.trim(),
+    city: byId('rCity').value.trim(),
+    district: byId('rDistrict').value.trim(),
+    jk: byId('rJK').value.trim(),
+    type: byId('rType').value,
+    rooms: byId('rRooms').value,
+    renovation: byId('rRen').value,
+    heating: byId('rHeat').value,
+    currency: byId('rCur').value,
+    budgetFrom: parseFloat(byId('rBmin').value) || '',
+    budgetTo: parseFloat(byId('rBmax').value) || '',
+    areaFrom: parseFloat(byId('rAmin').value) || '',
+    notes: byId('rNotes').value.trim(),
+    date: todayStr()
+  };
+  if(editingReqId){
+    for(var i=0;i<reqs.length;i++){
+      if(reqs[i].id === editingReqId){ rq.date = reqs[i].date || rq.date; reqs[i] = rq; break; }
+    }
+    editingReqId = null;
+  } else {
+    reqs.unshift(rq);
+  }
+  saveData();
+  resetReqForm();
+  renderReqs();
+  toast('Заявка сохранена');
+}
+function budgetStr(rq){
+  var sym = rq.currency === 'usd' ? '$' : '\u20BE';
+  var from = rq.budgetFrom ? sym + fmt(rq.budgetFrom) : '';
+  var to = rq.budgetTo ? sym + fmt(rq.budgetTo) : '';
+  if(from && to) return 'от ' + from + ' до ' + to;
+  if(from) return 'от ' + from;
+  if(to) return 'до ' + to;
+  return '';
+}
+function matchReq(rq){
+  var res = [];
+  var k = rq.currency === 'usd' ? RATE : 1;
+  var bmin = rq.budgetFrom ? (+rq.budgetFrom) * k : 0;
+  var bmax = rq.budgetTo ? (+rq.budgetTo) * k : Infinity;
+  for(var i=0;i<objs.length;i++){
+    var o = objs[i];
+    if(o.status === 'Продан') continue;
+    if(rq.city && o.city !== rq.city) continue;
+    if(rq.district && o.district !== rq.district) continue;
+    if(rq.jk && o.jk !== rq.jk) continue;
+    if(rq.type && o.type !== rq.type) continue;
+    if(rq.rooms && o.rooms !== rq.rooms) continue;
+    if(rq.renovation && o.renovation !== rq.renovation) continue;
+    if(rq.heating && o.heating !== rq.heating) continue;
+    var pGel = priceInGel(o);
+    if(bmin && pGel < bmin) continue;
+    if(bmax < Infinity && pGel > bmax) continue;
+    if(rq.areaFrom && (+o.area || 0) < (+rq.areaFrom)) continue;
+    res.push(o);
+  }
+  res.sort(function(a,b){ return priceInGel(a) - priceInGel(b); });
+  return res;
+}
+function reqHtml(rq){
+  var lines = [];
+  if(rq.city) lines.push('Город: ' + rq.city);
+  if(rq.district) lines.push('Район: ' + rq.district);
+  if(rq.jk) lines.push('ЖК: ' + rq.jk);
+  if(rq.type) lines.push('Тип: ' + rq.type);
+  if(rq.rooms) lines.push('Комнат: ' + rq.rooms);
+  if(rq.renovation) lines.push('Ремонт: ' + rq.renovation);
+  if(rq.heating) lines.push('Отопление: ' + rq.heating);
+  var b = budgetStr(rq);
+  if(b) lines.push('Бюджет: ' + b);
+  if(rq.areaFrom) lines.push('Площадь от: ' + rq.areaFrom + ' м\u00B2');
+  if(rq.contacts) lines.push('Контакты: ' + rq.contacts);
+  if(rq.notes) lines.push('Прим.: ' + rq.notes);
+  return '<div class="reqcard"><div class="reqhead"><div>'
+    + '<div class="reqname">' + esc(rq.name) + '</div>'
+    + '<div class="reqsub">' + esc(rq.phone || '') + (rq.phone && rq.date ? ' · ' : '') + esc(rq.date || '') + '</div></div>'
+    + '<div class="cbtns">'
+    + '<button class="btn btn-primary" onclick="toggleMatch(' + rq.id + ')">\uD83D\uDD0D Подобрать объекты</button>'
+    + '<button class="btn" onclick="editReq(' + rq.id + ')">\u270F</button>'
+    + '<button class="btn btn-danger" onclick="deleteReq(' + rq.id + ')">\uD83D\uDDD1</button>'
+    + '</div></div>'
+    + '<div class="reqmeta">' + esc(lines.join(' · ')) + '</div>'
+    + '<div id="match-' + rq.id + '" class="matchbox hidden"></div></div>';
+}
+function renderReqs(){
+  var box = byId('reqsList');
+  if(!box) return;
+  openMatchId = null;
+  if(!reqs.length){ box.innerHTML = '<div class="empty">Заявок пока нет — заполните форму выше и нажмите «Сохранить заявку».</div>'; return; }
+  var html = '';
+  for(var i=0;i<reqs.length;i++) html += reqHtml(reqs[i]);
+  box.innerHTML = html;
+}
+function toggleMatch(id){
+  var box = byId('match-' + id);
+  if(!box) return;
+  if(openMatchId === id){ box.classList.add('hidden'); openMatchId = null; return; }
+  if(openMatchId !== null){
+    var prev = byId('match-' + openMatchId);
+    if(prev) prev.classList.add('hidden');
+  }
+  var rq = findReq(id);
+  if(!rq) return;
+  var res = matchReq(rq);
+  if(res.length){
+    var cards = '';
+    for(var i=0;i<res.length;i++) cards += cardHtml(res[i]);
+    box.innerHTML = '<div class="matchtitle">Подходящих объектов: ' + res.length + '</div><div class="cards">' + cards + '</div>';
+  } else {
+    box.innerHTML = '<div class="matchtitle">Подходящих объектов не найдено — попробуйте ослабить требования заявки.</div>';
+  }
+  box.classList.remove('hidden');
+  openMatchId = id;
+}
+function editReq(id){
+  var rq = findReq(id);
+  if(!rq) return;
+  editingReqId = id;
+  setVal('rName', rq.name); setVal('rPhone', rq.phone); setVal('rContacts', rq.contacts);
+  setVal('rCity', rq.city); setVal('rDistrict', rq.district); setVal('rJK', rq.jk);
+  setVal('rType', rq.type); setVal('rRooms', rq.rooms); setVal('rRen', rq.renovation);
+  setVal('rHeat', rq.heating); setVal('rCur', rq.currency || '');
+  setVal('rBmin', rq.budgetFrom || ''); setVal('rBmax', rq.budgetTo || '');
+  setVal('rAmin', rq.areaFrom || ''); setVal('rNotes', rq.notes);
+  window.scrollTo(0, 0);
+}
+function deleteReq(id){
+  if(!confirm('Удалить заявку?')) return;
+  var out = [];
+  for(var i=0;i<reqs.length;i++) if(reqs[i].id !== id) out.push(reqs[i]);
+  reqs = out;
+  saveData();
+  renderReqs();
+  toast('Заявка удалена');
+}
+
+function showData(){ byId('dataBox').value = JSON.stringify({o: objs, r: reqs, no: nextObjId, nr: nextReqId}, null, 1); }
+function copyData(){
+  var ta = byId('dataBox');
+  if(!ta.value) showData();
+  ta.select();
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value); }catch(e){}
+  if(ok) toast('Скопировано в буфер обмена');
+  else showError('Скопируйте вручную: текст уже выделен, нажмите Ctrl+C');
+}
+function applyData(){
+  var raw = byId('dataBox').value.trim();
+  if(!raw){ showError('Сначала вставьте данные в поле или нажмите «Показать все данные»'); return; }
+  try{
+    var d = JSON.parse(raw);
+    if(!d || typeof d !== 'object' || !(d.o instanceof Array)) throw new Error('формат данных не распознан');
+    objs = d.o; reqs = (d.r instanceof Array) ? d.r : [];
+    nextObjId = d.no || (objs.length + 1);
+    nextReqId = d.nr || (reqs.length + 101);
+    saveData();
+    renderObjs();
+    renderReqs();
+    toast('Данные применены: объектов ' + objs.length + ', заявок ' + reqs.length);
+  }catch(e){ showError('Не удалось прочитать данные: ' + e.message); }
+}
+function clearAll(){
+  if(!confirm('Удалить все объекты и заявки? Действие необратимо.')) return;
+  objs = []; reqs = []; nextObjId = 1; nextReqId = 101;
+  saveData();
+  renderObjs();
+  renderReqs();
+  toast('Данные удалены');
+}
+function loadDemoBtn(){
+  if(objs.length && !confirm('Заменить текущие данные демо-данными?')) return;
+  loadDemo();
+  renderObjs();
+  renderReqs();
+  toast('Демо-данные загружены');
+}
+
+function toast(msg){
+  var t = byId('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+function showError(msg){
+  var b = byId('errBox');
+  b.innerHTML = '<div><strong>Проблема:</strong> ' + esc(msg) + '</div><div style="margin-top:8px"><button class="btn" onclick="hideError()">Понятно</button></div>';
+  b.classList.remove('hidden');
+}
+function hideError(){ byId('errBox').classList.add('hidden'); }
+
+function demoUri(label, color){
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400">'
+    + '<rect width="640" height="400" fill="' + color + '"/>'
+    + '<text x="320" y="190" font-family="Arial" font-size="26" fill="#ffffff" text-anchor="middle">' + label + '</text>'
+    + '<text x="320" y="226" font-family="Arial" font-size="15" fill="#ffffff" text-anchor="middle" opacity="0.85">демо-фото — замените своим</text>'
+    + '</svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function buildDemo(){
+  DEMO_IMGS = {
+    '1': demoUri('Батуми · вид на море', '#3b6ea5'),
+    '2': demoUri('Батуми · балкон', '#2e6da4'),
+    '3': demoUri('BST · фасад', '#5a7d4f'),
+    '4': demoUri('Batumi Garden · кухня-гостиная', '#a35d3f'),
+    '5': demoUri('Тбилиси · гостиная', '#7a5c9e'),
+    '6': demoUri('Старый город · фасад', '#4f7d5a')
+  };
+  objs = [
+    {id:1, city:'Батуми', district:'Новый бульвар', jk:'Orbi City', type:'Квартира', rooms:'Студия', area:32, floor:'24', floors:'40', price:48000, currency:'usd', heating:'Индивидуальное отопление', renovation:'Чёрный каркас', status:'В продаже', address:'ул. Леха и Марии Качиньских', desc:'Студия на высоком этаже с видом на море. Дом сдан, есть лифты и парковка. Рядом торговый центр и аквапарк.', photos:'demo:1, demo:2', video:'', owner:'Нино Бараташвили', ownerPhone:'+995 555 41 22 10', notes:'Документы в порядке, одна собственница, без прописанных.', date:'2026-11-18'},
+    {id:2, city:'Батуми', district:'Бони', jk:'BST (Black Sea Towers)', type:'Квартира', rooms:'1+1', area:54, floor:'15', floors:'33', price:62000, currency:'usd', heating:'Индивидуальное отопление', renovation:'Белый каркас', status:'Бронь', address:'бул. Руставели', desc:'Две спальни с отдельными выходами на балкон. Фасад готов, заселение началось.', photos:'demo:3', video:'', owner:'Давид Киладзе', ownerPhone:'+995 555 18 77 43', notes:'Бронь по устной договорённости, покупатель оформляет ипотеку.', date:'2026-11-19'},
+    {id:3, city:'Батуми', district:'Аджали', jk:'Batumi Garden', type:'Квартира', rooms:'2+1', area:78, floor:'8', floors:'25', price:98500, currency:'usd', heating:'Центральное', renovation:'Ремонт с мебелью и техникой', status:'В продаже', address:'ул. Кавтарадзе', desc:'Полностью меблированная квартира с техникой, вид на город и море. Двор закрытого типа, детская площадка.', photos:'demo:4, demo:5', video:'', owner:'Тамара Джапаридзе', ownerPhone:'+995 599 30 15 08', notes:'Два собственника, есть нотариальное согласие обоих.', date:'2026-11-20'},
+    {id:4, city:'Батуми', district:'Химшиашвили', jk:'', type:'Квартира', rooms:'2+1', area:62, floor:'4', floors:'5', price:145000, currency:'gel', heating:'Котёл', renovation:'Белый каркас', status:'В продаже', address:'ул. Химшиашвили', desc:'Классическая квартира в старом фонде, высокие потолки, тихий двор рядом с парком.', photos:'', video:'', owner:'Георгий Церетели', ownerPhone:'+995 571 66 04 21', notes:'Свободная планировка, требуется ремонт.', date:'2026-11-21'},
+    {id:5, city:'Батуми', district:'Старый город', jk:'', type:'Коммерческая', rooms:'', area:45, floor:'1', floors:'3', price:75000, currency:'usd', heating:'Нет', renovation:'Зелёный каркас', status:'В продаже', address:'ул. Мемар Агабейи', desc:'Помещение на первой линии в туристическом центре, подходит под кафе или магазин.', photos:'demo:6', video:'', owner:'Ираклий Чхеидзе', ownerPhone:'+995 593 77 91 12', notes:'Кадастровый паспорт готов.', date:'2026-11-21'},
+    {id:6, city:'Гонио', district:'', jk:'', type:'Дом', rooms:'4+1', area:210, floor:'', floors:'2', price:185000, currency:'usd', heating:'Котёл', renovation:'Ремонт с мебелью и техникой', status:'В продаже', address:'ул. Андрея Первозванного', desc:'Двухэтажный дом в 800 м от пляжа, участок 500 м² огорожен, есть гараж и терраса.', photos:'demo:1', video:'', owner:'Малхаз Гогуадзе', ownerPhone:'+995 555 90 34 77', notes:'Участок 500 м², все коммуникации подключены.', date:'2026-11-22'},
+    {id:7, city:'Кобулети', district:'', jk:'', type:'Участок', rooms:'', area:800, floor:'', floors:'', price:90000, currency:'gel', heating:'Нет', renovation:'Чёрный каркас', status:'В продаже', address:'ул. Чавчавадзе', desc:'Ровный участок под строительство, коммуникации по границе, до моря 1,2 км.', photos:'', video:'', owner:'Лия Беридзе', ownerPhone:'+995 568 12 90 40', notes:'Кадастровый номер есть, разрешение на строительство получено.', date:'2026-11-22'},
+    {id:8, city:'Тбилиси', district:'Ваке', jk:'', type:'Квартира', rooms:'1+1', area:45, floor:'5', floors:'9', price:155000, currency:'gel', heating:'Центральное', renovation:'Ремонт с мебелью и техникой', status:'В продаже', address:'ул. Абашидзе', desc:'Квартира после качественного ремонта, вся мебель и техника остаются. Рядом парк и метро.', photos:'demo:5', video:'', owner:'Отар Махарадзе', ownerPhone:'+995 555 07 82 63', notes:'Свободна от проживания, можно смотреть в любой день.', date:'2026-11-23'},
+    {id:9, city:'Тбилиси', district:'Сабуртало', jk:'Orbi Twin Towers', type:'Квартира', rooms:'Студия', area:28, floor:'18', floors:'42', price:42000, currency:'usd', heating:'Индивидуальное отопление', renovation:'Чёрный каркас', status:'В продаже', address:'ул. Важа-Пшавела', desc:'Студия в строящемся комплексе, сдача в 2027 году. Рассрочка от застройщика.', photos:'', video:'', owner:'Зураб Багратиони', ownerPhone:'+995 577 21 55 30', notes:'Первый взнос внесён, возможна переуступка договора.', date:'2026-11-24'},
+    {id:10, city:'Батуми', district:'Махинджаури', jk:'', type:'Квартира', rooms:'1+1', area:48, floor:'3', floors:'6', price:89000, currency:'gel', heating:'Котёл', renovation:'Зелёный каркас', status:'Задаток', address:'ул. Старая автострада', desc:'Квартира в 10 минутах от пляжа, тихий район, рядом магазин и остановка.', photos:'', video:'', owner:'Анна Шавишвили', ownerPhone:'+995 558 44 12 09', notes:'Задаток получен 20.11, сделка назначена.', date:'2026-11-25'}
+  ];
+  reqs = [
+    {id:101, name:'Гочи Меладзе', phone:'+995 555 12 34 56', contacts:'Telegram: @gocha_m', city:'Батуми', district:'Новый бульвар', jk:'Orbi City', type:'Квартира', rooms:'Студия', renovation:'', heating:'', currency:'usd', budgetFrom:40000, budgetTo:60000, areaFrom:28, notes:'Ищет для аренды, важен вид на море.', date:'2026-11-20'},
+    {id:102, name:'Анна Ковалёва', phone:'+995 598 77 45 12', contacts:'WhatsApp: +995 598 77 45 12', city:'', district:'', jk:'', type:'Квартира', rooms:'1+1', renovation:'', heating:'', currency:'gel', budgetFrom:'', budgetTo:160000, areaFrom:40, notes:'Первый взнос есть, готова к сделке до конца месяца.', date:'2026-11-22'},
+    {id:103, name:'Игорь Соколов', phone:'+995 579 63 18 40', contacts:'', city:'Батуми', district:'', jk:'', type:'Квартира', rooms:'2+1', renovation:'', heating:'Центральное', currency:'usd', budgetFrom:80000, budgetTo:110000, areaFrom:65, notes:'Семья с ребёнком, важен район со школами.', date:'2026-11-25'}
+  ];
+  nextObjId = 11;
+  nextReqId = 104;
+}
+
+window.onerror = function(m){ try{ showError('Ошибка: ' + (m || 'неизвестно')); }catch(e){} return true; };
+try{
+  fillAll();
+  loadData();
+  renderObjs();
+  renderReqs();
+}catch(e){
+  showError('Ошибка запуска каталога: ' + (e && e.message ? e.message : e));
+}
+</script>
+</body>
+</html>
